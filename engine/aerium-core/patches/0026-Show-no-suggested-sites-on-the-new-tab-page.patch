@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Show no suggested sites on the new tab page
+
+---
+ .../ntp_tiles/chrome_most_visited_sites_factory.cc       | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/chrome/browser/ntp_tiles/chrome_most_visited_sites_factory.cc b/chrome/browser/ntp_tiles/chrome_most_visited_sites_factory.cc
+index 146ea52abf68bbd99cc45eff7193dfa455d45ea7..6df801e9b1305e994eed578c375876a321c8fa1c 100644
+--- a/chrome/browser/ntp_tiles/chrome_most_visited_sites_factory.cc
++++ b/chrome/browser/ntp_tiles/chrome_most_visited_sites_factory.cc
+@@ -36,16 +36,7 @@
+ namespace {
+ 
+ bool ShouldCreatePopularSites(Profile* profile) {
+-#if BUILDFLAG(IS_ANDROID)
+-  if (search::IsWebUiNtpEnabledForDesktopAndroid() &&
+-      base::FeatureList::IsEnabled(chrome::android::kUseWebUiNtp3PDSE)) {
+-    // TODO(crbug.com/572038495): Remove Popular Sites for 1P NTPs.
+-    return search::DefaultSearchProviderIsGoogle(profile);
+-  }
+-  return true;
+-#else
+   return false;
+-#endif
+ }
+ bool ShouldCreateEnterpriseShortcutsManager() {
+ #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \

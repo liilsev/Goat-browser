@@ -1,0 +1,96 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Open external links in Aerogel and close tabs on exit
+
+---
+ .../chrome/browser/ChromeTabbedActivity.java   |  6 +++++-
+ .../chrome/browser/LaunchIntentDispatcher.java | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+index 6ac6f52e9adf6919302b6649c9cca8660fbdd7a7..664e2bb13af04ae31a15dffc0d30fb6aa4f4fd4d 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+@@ -53,6 +53,8 @@ import androidx.lifecycle.Lifecycle;
+ import androidx.lifecycle.LifecycleObserver;
+ import androidx.lifecycle.LifecycleRegistry;
+ 
++import com.aeriumbrowser.android.bridge.AeriumPrefs;
++
+ import org.chromium.base.ActivityState;
+ import org.chromium.base.ApkInfo;
+ import org.chromium.base.ApplicationStatus;
+@@ -2650,12 +2652,14 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+             }
+ 
+             boolean noRestoreState =
+-                    CommandLine.getInstance().hasSwitch(ChromeSwitches.NO_RESTORE_STATE);
++                    CommandLine.getInstance().hasSwitch(ChromeSwitches.NO_RESTORE_STATE)
++                            || AeriumPrefs.startWithoutTabs(getSavedInstanceState() != null);
+             boolean shouldShowNtpAsHomeSurfaceAtStartup = false;
+             final AtomicBoolean isActiveUrlNtp = new AtomicBoolean(false);
+             if (noRestoreState) {
+                 // Clear the state files because they are inconsistent and useless from now on.
+                 mTabModelOrchestrator.clearState();
++                mHomeSurfaceTracker = new HomeSurfaceTracker();
+             } else {
+                 // State should be clear when we start first run and hence we do not need to load
+                 // a previous state. This may change the current Model, watch out for initialization
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/LaunchIntentDispatcher.java b/chrome/android/java/src/org/chromium/chrome/browser/LaunchIntentDispatcher.java
+index a5b0771df4d151456489fc1179b5982a71328e72..499f5eaafc2b112be0b63238c25283ec57db4377 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/LaunchIntentDispatcher.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/LaunchIntentDispatcher.java
+@@ -13,6 +13,7 @@ import android.app.ActivityManager.RecentTaskInfo;
+ import android.content.Context;
+ import android.content.Intent;
+ import android.net.Uri;
++import android.provider.Browser;
+ import android.text.TextUtils;
+ 
+ import androidx.annotation.IntDef;
+@@ -21,6 +22,8 @@ import androidx.browser.customtabs.CustomTabsIntent;
+ import androidx.browser.customtabs.TrustedWebUtils;
+ import androidx.core.os.BuildCompat;
+ 
++import com.aeriumbrowser.android.bridge.AeriumPrefs;
++
+ import org.chromium.base.ApiCompatibilityUtils;
+ import org.chromium.base.ApplicationStatus;
+ import org.chromium.base.CommandLine;
+@@ -118,6 +121,9 @@ public class LaunchIntentDispatcher {
+     public static @Action int dispatchToCustomTabActivity(Activity currentActivity, Intent intent) {
+         LaunchIntentDispatcher dispatcher = new LaunchIntentDispatcher(currentActivity, intent);
+         if (!isCustomTabIntent(dispatcher.mIntent)) return Action.CONTINUE;
++        if (AeriumPrefs.get(AeriumPrefs.EXTERNAL_LINKS_IN_AEROGEL)) {
++            return dispatcher.dispatchToTabbedActivity();
++        }
+         if (shouldOverrideAlwaysOpenInBrowser(dispatcher.mIntent)) {
+             RecordUserAction.record("CustomTabs.AlwaysOpenInBrowserOverride");
+             return dispatcher.dispatchToTabbedActivity();
+@@ -313,6 +319,12 @@ public class LaunchIntentDispatcher {
+         mIntent = assertNonNull(IntentUtils.sanitizeIntent(intent));
+     }
+ 
++    private static boolean isWebUrl(@Nullable String url) {
++        if (url == null) return false;
++        String scheme = Uri.parse(url).getScheme();
++        return "http".equals(scheme) || "https".equals(scheme);
++    }
++
+     /** When started with an intent, maybe pre-resolve the domain. */
+     private void maybePrefetchDnsInBackground() {
+         if (Intent.ACTION_VIEW.equals(mIntent.getAction())) {
+@@ -595,6 +607,12 @@ public class LaunchIntentDispatcher {
+             if (!chromeTabbedTaskExists(mActivity)) {
+                 newIntent.putExtra(IntentHandler.EXTRA_STARTED_TABBED_CHROME_TASK, true);
+             }
++            if (AeriumPrefs.get(AeriumPrefs.EXTERNAL_LINKS_IN_AEROGEL)
++                    && isWebUrl(IntentHandler.getUrlFromIntent(newIntent))) {
++                newIntent.putExtra(IntentHandler.EXTRA_OPEN_NEW_INCOGNITO_TAB, true);
++                newIntent.putExtra(Browser.EXTRA_APPLICATION_ID, mActivity.getPackageName());
++                IntentUtils.addTrustedIntentExtras(newIntent);
++            }
+             if ((newIntent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0) {
+                 // Adjacent launch flag, if present, already would have made the launcher activity
+                 // start on the adajcent screen in multi-window mode. Clear it on the new Intent for

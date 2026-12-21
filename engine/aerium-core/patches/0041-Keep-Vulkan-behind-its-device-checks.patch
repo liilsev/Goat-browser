@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Keep Vulkan behind its device checks
+
+---
+ chrome/browser/chrome_browser_field_trials.cc | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index aed6f7a0950c818fed53df09f1748ccfc88965bb..93d7bccb32232f46fab4db2c6159e3f5d7c9f750 100644
+--- a/chrome/browser/chrome_browser_field_trials.cc
++++ b/chrome/browser/chrome_browser_field_trials.cc
+@@ -235,12 +235,6 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+   // on desktop Android as a native workaround for Intel hardware scalers.
+   feature_overrides.EnableFeature(features::kAndroidYuvOverlayEvenAlignment);
+ 
+-  // Enable ANGLE/Vulkan features.
+-  // TODO (crbug.com//376280554): Enable these features with runtime checks
+-  // instead.
+-  feature_overrides.EnableFeature(::features::kSkipVulkanBlocklist);
+-  feature_overrides.EnableFeature(::features::kDefaultANGLEVulkan);
+-  feature_overrides.EnableFeature(::features::kVulkanFromANGLE);
+   feature_overrides.EnableFeature(
+       ::features::kDefaultPassthroughCommandDecoder);
+ 

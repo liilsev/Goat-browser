@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Host the Aerium onboarding
+
+---
+ .../src/org/chromium/chrome/browser/ChromeTabbedActivity.java | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+index 9bc57a3dc0611ff651b72820bbb08e5c7696e843..f1bc314317a8ae44bfac687611ab1d5400c0f976 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+@@ -1712,6 +1712,10 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+             var originalProfile = profileProvider.getOriginalProfile();
+             new NavigationPredictorBridge(
+                     originalProfile, getLifecycleDispatcher(), this::isWarmOnResume);
++            if (!isIncognitoWindow()) {
++                com.aeriumbrowser.android.bridge.SurfaceDialog.show(
++                        this, com.aeriumbrowser.android.api.Slot.ONBOARDING, getLifecycleDispatcher());
++            }
+ 
+             if (NtpCustomizationUtils.isNtpThemeCustomizationEnabledByPolicy()
+                     && !isIncognitoWindow()) {

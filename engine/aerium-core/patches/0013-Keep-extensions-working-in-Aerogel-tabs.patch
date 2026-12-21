@@ -1,0 +1,149 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Keep extensions working in Aerogel tabs
+
+---
+ .../chromium/chrome/browser/ChromeTabbedActivity.java    | 8 +++++---
+ .../chrome/browser/incognito/IncognitoUtils.java         | 9 +--------
+ chrome/browser/profiles/profile_destroyer.cc             | 5 +++++
+ content/browser/web_contents/web_contents_impl.cc        | 9 +++++++++
+ content/public/browser/web_contents.h                    | 3 +++
+ extensions/browser/process_manager.cc                    | 8 +++++++-
+ 6 files changed, 30 insertions(+), 12 deletions(-)
+
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+index 664e2bb13af04ae31a15dffc0d30fb6aa4f4fd4d..9bc57a3dc0611ff651b72820bbb08e5c7696e843 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+@@ -1333,15 +1333,17 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+                         defaultPaneId);
+         // TODO(crbug.com/444024982): Preserve default pane via PaneListBuilder.
+         var builder = hubProvider.getPaneListBuilder();
+-        if (!IncognitoUtils.shouldOpenIncognitoAsWindow()
+-                || mSupportedProfileType == SupportedProfileType.REGULAR) {
++        boolean singleProfileWindow =
++                IncognitoUtils.shouldOpenIncognitoAsWindow()
++                        && mSupportedProfileType != SupportedProfileType.MIXED;
++        if (!singleProfileWindow || mSupportedProfileType == SupportedProfileType.REGULAR) {
+             builder.registerPane(
+                     PaneId.TAB_SWITCHER,
+                     LazyOneshotSupplier.fromSupplier(() -> createTabSwitcherPane(false)));
+             builder.registerPane(
+                     PaneId.TAB_GROUPS, LazyOneshotSupplier.fromSupplier(this::createTabGroupsPane));
+         }
+-        if (!IncognitoUtils.shouldOpenIncognitoAsWindow()
++        if (!singleProfileWindow
+                 || mSupportedProfileType == SupportedProfileType.OFF_THE_RECORD) {
+             builder.registerPane(
+                     PaneId.INCOGNITO_TAB_SWITCHER,
+diff --git a/chrome/browser/incognito/android/java/src/org/chromium/chrome/browser/incognito/IncognitoUtils.java b/chrome/browser/incognito/android/java/src/org/chromium/chrome/browser/incognito/IncognitoUtils.java
+index 6733aebf1b540692eb063fd631e079758e3e0f25..2fcaa3c527516678e62a732fb8d6c7ae47cda05b 100644
+--- a/chrome/browser/incognito/android/java/src/org/chromium/chrome/browser/incognito/IncognitoUtils.java
++++ b/chrome/browser/incognito/android/java/src/org/chromium/chrome/browser/incognito/IncognitoUtils.java
+@@ -30,7 +30,6 @@ import org.chromium.chrome.browser.profiles.Profile;
+ import org.chromium.chrome.browser.profiles.ProfileKey;
+ import org.chromium.chrome.browser.profiles.ProfileKeyUtil;
+ import org.chromium.chrome.browser.profiles.ProfileManager;
+-import org.chromium.chrome.browser.util.MultiInstanceUtils;
+ import org.chromium.ui.display.DisplayUtil;
+ 
+ /** Utilities for working with incognito tabs spread across multiple activities. */
+@@ -141,13 +140,7 @@ public class IncognitoUtils {
+         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S_V2) {
+             return false;
+         }
+-        if (ChromeFeatureList.sAndroidOpenIncognitoAsWindowRestrictions.isEnabled()) {
+-            return !MultiInstanceUtils.isLowMemoryDevice()
+-                    && DisplayUtil.isGlobalDefaultDisplayWithMinDiagonal(
+-                            RESTRICTED_LARGE_DIAGONAL_DISPLAY_THRESHOLD_INCHES);
+-        }
+-        return DisplayUtil.isGlobalDefaultDisplayWithMinDiagonal(
+-                LARGE_DIAGONAL_DISPLAY_THRESHOLD_INCHES);
++        return false;
+     }
+ 
+     /**
+diff --git a/chrome/browser/profiles/profile_destroyer.cc b/chrome/browser/profiles/profile_destroyer.cc
+index b21c05ff433ccd22ffc29ccfe0301cbd90afe142..5445ed114d98bf8fd8e4dc79ddfe63e070a5237c 100644
+--- a/chrome/browser/profiles/profile_destroyer.cc
++++ b/chrome/browser/profiles/profile_destroyer.cc
+@@ -23,6 +23,7 @@
+ #include "chrome/browser/browser_features.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "content/public/browser/render_process_host.h"
++#include "content/public/browser/web_contents.h"
+ 
+ namespace {
+ 
+@@ -204,6 +205,10 @@ void ProfileDestroyer::DestroyOTRProfileWhenAppropriateWithTimeout(
+   if (GetPendingDestroyerForProfile(profile))
+     return;
+ 
++  if (content::WebContents::IsBrowserContextInUse(profile)) {
++    return;
++  }
++
+   TRACE_EVENT("shutdown",
+               "ProfileDestroyer::DestroyOTRProfileWhenAppropriateWithTimeout",
+               [&](perfetto::EventContext ctx) {
+diff --git a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc
+index 2765c3426cd2440907a9cbdd973b1b05a405ec3f..95f34352a6f3edf786fda23251653d38c25886e3 100644
+--- a/content/browser/web_contents/web_contents_impl.cc
++++ b/content/browser/web_contents/web_contents_impl.cc
+@@ -834,6 +834,15 @@ WebContents* WebContents::FromRenderViewHost(RenderViewHost* rvh) {
+       static_cast<RenderViewHostImpl*>(rvh)->GetDelegate());
+ }
+ 
++bool WebContents::IsBrowserContextInUse(BrowserContext* browser_context) {
++  for (WebContentsImpl* web_contents : WebContentsImpl::GetAllWebContents()) {
++    if (web_contents->GetBrowserContext() == browser_context) {
++      return true;
++    }
++  }
++  return false;
++}
++
+ WebContents* WebContents::FromRenderFrameHost(RenderFrameHost* rfh) {
+   OPTIONAL_TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("content.verbose"),
+                         "WebContents::FromRenderFrameHost", "render_frame_host",
+diff --git a/content/public/browser/web_contents.h b/content/public/browser/web_contents.h
+index 0c11cde488f5ab7b8a5027f55015ef7de61a75d7..2f8380e942867e2852b1211304f28bf668237133 100644
+--- a/content/public/browser/web_contents.h
++++ b/content/public/browser/web_contents.h
+@@ -458,6 +458,9 @@ class WebContents : public PageNavigator, public base::SupportsUserData {
+   //   one case where a RenderFrameHost can be active but not primary.
+   CONTENT_EXPORT static WebContents* FromRenderFrameHost(RenderFrameHost* rfh);
+ 
++  CONTENT_EXPORT static bool IsBrowserContextInUse(
++      BrowserContext* browser_context);
++
+   // Returns the WebContents associated with the |frame_tree_node_id|. This may
+   // return nullptr if the RenderFrameHost is shutting down.
+   CONTENT_EXPORT static WebContents* FromFrameTreeNodeId(
+diff --git a/extensions/browser/process_manager.cc b/extensions/browser/process_manager.cc
+index 017b5107b3e317a4c28889b33518fc7285a1fd63..5ab57ef9470ec8f117cb50a5606cb17b8295292d 100644
+--- a/extensions/browser/process_manager.cc
++++ b/extensions/browser/process_manager.cc
+@@ -25,6 +25,7 @@
+ #include "base/time/time.h"
+ #include "base/trace_event/trace_event.h"
+ #include "base/uuid.h"
++#include "build/build_config.h"
+ #include "components/back_forward_cache/back_forward_cache_disable.h"
+ #include "components/back_forward_cache/disabled_reason_id.h"
+ #include "content/public/browser/browser_context.h"
+@@ -216,7 +217,12 @@ ProcessManager::ProcessManager(BrowserContext* context,
+ 
+   // Only the original profile needs to listen for ready to create background
+   // pages for all spanning extensions.
+-  if (!context->IsOffTheRecord()) {
++#if BUILDFLAG(IS_ANDROID)
++  const bool create_startup_hosts = true;
++#else
++  const bool create_startup_hosts = !context->IsOffTheRecord();
++#endif
++  if (create_startup_hosts) {
+     ExtensionSystem::Get(context)->ready().Post(
+         FROM_HERE,
+         base::BindOnce(&ProcessManager::MaybeCreateStartupBackgroundHosts,

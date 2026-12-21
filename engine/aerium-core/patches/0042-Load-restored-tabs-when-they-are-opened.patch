@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Load restored tabs when they are opened
+
+---
+ chrome/browser/chrome_browser_field_trials.cc | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index 93d7bccb32232f46fab4db2c6159e3f5d7c9f750..0f285ba112f3ba4b45b50d80510dabdbcb478cb7 100644
+--- a/chrome/browser/chrome_browser_field_trials.cc
++++ b/chrome/browser/chrome_browser_field_trials.cc
+@@ -266,13 +266,6 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+   feature_overrides.EnableFeature(features::kLazyBrowserInterfaceBroker);
+   feature_overrides.EnableFeature(chrome::android::kLoadAllTabsAtStartup);
+ 
+-  // Enable desktop tab restore logic, where some background tabs get
+-  // reloaded. This requires kLoadAllTabsAtStartup above to be enabled as well.
+-  // This is not enabled elsewhere because the desktop behavior is not desirable
+-  // on mobile Android.
+-  feature_overrides.EnableFeature(
+-      chrome::android::kDesktopAndroidBackgroundTabLoading);
+-
+   // Enable the ability for extensions to override chrome pages.
+   // TODO(crbug.com/404069963): Remove flag when the feature is verified to be
+   // stable on desktop Android.

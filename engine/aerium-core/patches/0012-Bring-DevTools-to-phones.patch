@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Bring DevTools to phones
+
+---
+ .../chrome/browser/devtools/DevToolsWindowAndroid.java       | 4 +---
+ .../renderer/core/css/resolver/viewport_style_resolver.cc    | 5 +++--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/chrome/browser/devtools/android/java/src/org/chromium/chrome/browser/devtools/DevToolsWindowAndroid.java b/chrome/browser/devtools/android/java/src/org/chromium/chrome/browser/devtools/DevToolsWindowAndroid.java
+index b7d6a938fc503b010e2f5913f2d8bf22e67194a1..e7e94757283fbed4dc4bd6d856f8f19bb22e4d5a 100644
+--- a/chrome/browser/devtools/android/java/src/org/chromium/chrome/browser/devtools/DevToolsWindowAndroid.java
++++ b/chrome/browser/devtools/android/java/src/org/chromium/chrome/browser/devtools/DevToolsWindowAndroid.java
+@@ -16,7 +16,6 @@ import org.chromium.chrome.browser.ui.browser_window.NativeBrowserWindowInterfac
+ import org.chromium.content_public.browser.ContentFeatureList;
+ import org.chromium.content_public.browser.ContentFeatureMap;
+ import org.chromium.content_public.browser.WebContents;
+-import org.chromium.ui.base.DeviceFormFactor;
+ 
+ /** DevToolsWindowAndroid provides an interface to control DevTools windows. */
+ @NullMarked
+@@ -26,8 +25,7 @@ public class DevToolsWindowAndroid {
+     private DevToolsWindowAndroid() {}
+ 
+     public static boolean isDevToolsAvailable(Context context) {
+-        return ContentFeatureMap.isEnabled(ContentFeatureList.ANDROID_DEV_TOOLS_FRONTEND)
+-                && DeviceFormFactor.isNonMultiDisplayContextOnTablet(context);
++        return ContentFeatureMap.isEnabled(ContentFeatureList.ANDROID_DEV_TOOLS_FRONTEND);
+     }
+ 
+     public static boolean isDevToolsAllowedFor(
+diff --git a/third_party/blink/renderer/core/css/resolver/viewport_style_resolver.cc b/third_party/blink/renderer/core/css/resolver/viewport_style_resolver.cc
+index 386519f0b17502baba5f1fbd50fbfcd1d247e523..6d086a43b49d9e187fe63823098bea6851c01ef0 100644
+--- a/third_party/blink/renderer/core/css/resolver/viewport_style_resolver.cc
++++ b/third_party/blink/renderer/core/css/resolver/viewport_style_resolver.cc
+@@ -93,8 +93,9 @@ ViewportDescription ViewportStyleResolver::ResolveViewportDescription(
+ 
+ void ViewportStyleResolver::Resolve() {
+   mojom::blink::ViewportStyle viewport_style =
+-      document_->GetSettings() ? document_->GetSettings()->GetViewportStyle()
+-                               : mojom::blink::ViewportStyle::kDefault;
++      document_->GetSettings() && !document_->IsViewSource()
++          ? document_->GetSettings()->GetViewportStyle()
++          : mojom::blink::ViewportStyle::kDefault;
+   document_->GetViewportData().SetViewportDescription(
+       ResolveViewportDescription(viewport_style));
+ }

@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Open aerium pages
+
+---
+ .../src/org/chromium/chrome/browser/tab/TabImpl.java  |  4 ++++
+ .../chrome_autocomplete_provider_client.cc            | 11 ++++-------
+ .../chrome_autocomplete_scheme_classifier.cc          |  3 +++
+ chrome/common/chrome_content_client.cc                |  1 +
+ components/omnibox/browser/location_bar_model_impl.cc |  5 ++++-
+ 5 files changed, 16 insertions(+), 8 deletions(-)
+
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl.java
+index 699d9546a55b29b6fc23710f4a9f643fa66dfc70..ad8d9c803b87361da93bb0eb7238f8b95efb786b 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tab/TabImpl.java
+@@ -947,6 +947,10 @@ class TabImpl implements Tab {
+     @Override
+     public LoadUrlResult loadUrl(LoadUrlParams params) {
+         try (TraceEvent e = TraceEvent.scoped("Tab.loadUrl")) {
++            String typedUrl = params.getUrl();
++            if (typedUrl != null && typedUrl.regionMatches(true, 0, "aerium://", 0, 9)) {
++                params.setUrl("chrome://" + typedUrl.substring(9));
++            }
+             boolean shouldIntercept = isTabInBrowser() && !isDormant();
+             if (shouldIntercept
+                     && IncognitoHistoryDisclaimerCoordinator.maybeInterceptLoadUrl(
+diff --git a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
+index 89a050c458aea331ca36387c4fd1303efdd96f45..1648386f5e57e896db1337c51cd9f5bc9188ae29 100644
+--- a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
++++ b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
+@@ -394,7 +394,7 @@ std::string ChromeAutocompleteProviderClient::GetAcceptLanguages() const {
+ std::string
+ ChromeAutocompleteProviderClient::GetEmbedderRepresentationOfAboutScheme()
+     const {
+-  return content::kChromeUIScheme;
++  return "aerium";
+ }
+ 
+ std::vector<std::u16string> ChromeAutocompleteProviderClient::GetBuiltinURLs() {
+@@ -426,12 +426,9 @@ std::vector<std::u16string> ChromeAutocompleteProviderClient::GetBuiltinURLs() {
+ std::vector<std::u16string>
+ ChromeAutocompleteProviderClient::GetBuiltinsToProvideAsUserTypes() {
+   std::vector<std::u16string> builtins_to_provide;
+-  builtins_to_provide.push_back(chrome::kChromeUIChromeURLsURL16);
+-  builtins_to_provide.push_back(chrome::kChromeUIFlagsURL16);
+-#if !BUILDFLAG(IS_ANDROID)
+-  builtins_to_provide.push_back(chrome::kChromeUISettingsURL16);
+-#endif
+-  builtins_to_provide.push_back(chrome::kChromeUIVersionURL16);
++  builtins_to_provide.push_back(u"aerium://about/");
++  builtins_to_provide.push_back(u"aerium://flags/");
++  builtins_to_provide.push_back(u"aerium://version/");
+   return builtins_to_provide;
+ }
+ 
+diff --git a/chrome/browser/autocomplete/chrome_autocomplete_scheme_classifier.cc b/chrome/browser/autocomplete/chrome_autocomplete_scheme_classifier.cc
+index e79615af4633d153936640444333bc498d5223a0..fbc752859c2d409d6e00a8b92cf80ea6cd8c12eb 100644
+--- a/chrome/browser/autocomplete/chrome_autocomplete_scheme_classifier.cc
++++ b/chrome/browser/autocomplete/chrome_autocomplete_scheme_classifier.cc
+@@ -76,6 +76,9 @@ ChromeAutocompleteSchemeClassifier::GetInputTypeForScheme(
+   if (scheme.empty()) {
+     return metrics::OmniboxInputType::EMPTY;
+   }
++  if (base::EqualsCaseInsensitiveASCII(scheme, "aerium")) {
++    return metrics::OmniboxInputType::URL;
++  }
+   if (base::IsStringASCII(scheme) &&
+       (ProfileIOData::IsHandledProtocol(scheme) ||
+        base::EqualsCaseInsensitiveASCII(scheme, content::kViewSourceScheme) ||
+diff --git a/chrome/common/chrome_content_client.cc b/chrome/common/chrome_content_client.cc
+index d5cec300ba749531fc19068c4c1ba981942693ae..7a01522b2703c61516ca6d55bf9b87447ac947bc 100644
+--- a/chrome/common/chrome_content_client.cc
++++ b/chrome/common/chrome_content_client.cc
+@@ -205,6 +205,7 @@ static const char* const kChromeStandardURLSchemes[] = {
+ void ChromeContentClient::AddAdditionalSchemes(Schemes* schemes) {
+   for (auto* standard_scheme : kChromeStandardURLSchemes)
+     schemes->standard_schemes.push_back(standard_scheme);
++  schemes->standard_schemes.push_back("aerium");
+ 
+ #if BUILDFLAG(IS_ANDROID)
+   schemes->referrer_schemes.push_back(content::kAndroidAppScheme);
+diff --git a/components/omnibox/browser/location_bar_model_impl.cc b/components/omnibox/browser/location_bar_model_impl.cc
+index 2222edd64594af45c5b21048018d30b9ac54e767..ab0bc19b1f911fdd05fcd6118c583ad74663c725 100644
+--- a/components/omnibox/browser/location_bar_model_impl.cc
++++ b/components/omnibox/browser/location_bar_model_impl.cc
+@@ -147,11 +147,14 @@ std::u16string LocationBarModelImpl::GetFormattedURL(
+   // Note that we can't unescape spaces here, because if the user copies this
+   // and pastes it into another program, that program may think the URL ends at
+   // the space.
+-  const std::u16string formatted_text =
++  std::u16string formatted_text =
+       delegate_->FormattedStringWithEquivalentMeaning(
+           url, url_formatter::FormatUrl(url, format_types,
+                                         base::UnescapeRule::NORMAL, nullptr,
+                                         nullptr, nullptr));
++  if (url.SchemeIs("chrome") && formatted_text.starts_with(u"chrome://")) {
++    formatted_text.replace(0, 6, u"aerium");
++  }
+ 
+   // Truncating the URL breaks editing and then pressing enter, but hopefully
+   // people won't try to do much with such enormous URLs anyway. If this becomes

@@ -1,0 +1,240 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fatih-gh <fatih@aeriumbrowser.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Leave out Google only shortcuts and links
+
+---
+ .../res/xml/legal_information_preferences.xml | 12 ------
+ .../settings/AppearanceSettingsFragment.java  | 12 +-----
+ .../customtabs/CustomTabLauncherImpl.java     |  6 ++-
+ .../feedback/HelpAndFeedbackLauncherImpl.java |  3 +-
+ .../browser/ntp/IncognitoDescriptionView.java | 42 ++-----------------
+ ...llbackHelpAndFeedbackLauncherDelegate.java |  4 +-
+ .../HelpAndFeedbackLauncherDelegate.java      |  2 +-
+ .../ImageDescriptionsController.java          |  3 +-
+ .../browser/lens/LensSupportStatusHelper.java |  3 +-
+ .../omnibox/omnibox_pedal_implementations.cc  |  5 ---
+ 10 files changed, 16 insertions(+), 76 deletions(-)
+
+diff --git a/chrome/android/java/res/xml/legal_information_preferences.xml b/chrome/android/java/res/xml/legal_information_preferences.xml
+index 32067c19d4f7a37a229d9437847c7809b7c30df0..8998689617e278fc0dda63a960e7f4c031b6f16b 100644
+--- a/chrome/android/java/res/xml/legal_information_preferences.xml
++++ b/chrome/android/java/res/xml/legal_information_preferences.xml
+@@ -12,16 +12,4 @@ found in the LICENSE file.
+         android:key="open_source_license"
+         android:title="@string/open_source_license_title"
+         app:url="@string/open_source_license_url" />
+-    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+-        android:key="google_terms_of_service"
+-        android:title="@string/google_terms_of_service_title"
+-        app:url="@string/google_terms_of_service_url" />
+-    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+-        android:key="chrome_additional_terms_of_service"
+-        android:title="@string/chrome_additional_terms_of_service_title"
+-        app:url="@string/chrome_additional_terms_of_service_url" />
+-    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+-        android:key="privacy_policy"
+-        android:title="@string/privacy_policy_title"
+-        app:url="@string/google_privacy_policy_url" />
+ </PreferenceScreen>
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/appearance/settings/AppearanceSettingsFragment.java b/chrome/android/java/src/org/chromium/chrome/browser/appearance/settings/AppearanceSettingsFragment.java
+index 32d47b979afa323b1e109a39c6b358c5049be9c9..9a615eaba3db63a745db72ddf9381e350d35155c 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/appearance/settings/AppearanceSettingsFragment.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/appearance/settings/AppearanceSettingsFragment.java
+@@ -37,7 +37,6 @@ import org.chromium.chrome.browser.settings.ChromeManagedPreferenceDelegate;
+ import org.chromium.chrome.browser.settings.search.ChromeBaseSearchIndexProvider;
+ import org.chromium.chrome.browser.toolbar.adaptive.AdaptiveToolbarStatePredictor;
+ import org.chromium.chrome.browser.toolbar.settings.AddressBarPreference;
+-import org.chromium.chrome.browser.ui.bottombar.BottomBarActionEligibility;
+ import org.chromium.chrome.browser.ui.bottombar.BottomBarConfigUtils;
+ import org.chromium.chrome.browser.ui.vertical_tabs.VerticalTabUtils;
+ import org.chromium.components.bookmarks.BookmarkBarVisibilityState;
+@@ -550,16 +549,7 @@ public class AppearanceSettingsFragment extends ChromeBaseSettingsFragment
+     }
+ 
+     static boolean shouldOfferGlicBottomBarButtonPref(Context context, Profile profile) {
+-        if (!BottomBarConfigUtils.shouldMoveToolbarSettingsToAppearance(context)
+-                || !BottomBarConfigUtils.isBottomBarEligible(context)) {
+-            return false;
+-        }
+-        // The bottom bar resolves the candidate action when it starts, which has not happened if
+-        // Chrome started with the bottom bar off.
+-        if (BottomBarActionEligibility.getCachedCandidateExtraAction() == null) {
+-            BottomBarActionEligibility.getCandidateExtraAction(profile);
+-        }
+-        return BottomBarActionEligibility.shouldShowBottomBarGlicSetting(profile);
++        return false;
+     }
+ 
+     static boolean shouldShowHomepagePref(Context context) {
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/customtabs/CustomTabLauncherImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/customtabs/CustomTabLauncherImpl.java
+index 2341f1d6adefedf4c080a56e5e4558d2426606f7..0f148f8c89dd6f40e45438fa554e8d6088a190b0 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/customtabs/CustomTabLauncherImpl.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/customtabs/CustomTabLauncherImpl.java
+@@ -22,7 +22,11 @@ public class CustomTabLauncherImpl implements CustomTabLauncher {
+     public void openUrlInCct(Context context, String url) {
+         CustomTabsIntent customTabIntent =
+                 new CustomTabsIntent.Builder().setShowTitle(true).build();
+-        customTabIntent.intent.setData(Uri.parse(url));
++        String target =
++                url.startsWith("https://support.google.com/")
++                        ? "https://aeriumbrowser.com/"
++                        : url;
++        customTabIntent.intent.setData(Uri.parse(target));
+         Intent intent =
+                 LaunchIntentDispatcher.createCustomTabActivityIntent(
+                         context, customTabIntent.intent);
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherImpl.java
+index b2efe1f4727f29e96c95da3033f9f9069769cd9d..6ea23aaf900e4a2f5ae89ae0b85dff708d9b88f1 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherImpl.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherImpl.java
+@@ -38,8 +38,7 @@ import java.util.Map;
+  */
+ @NullMarked
+ public class HelpAndFeedbackLauncherImpl implements HelpAndFeedbackLauncher {
+-    protected static final String FALLBACK_SUPPORT_URL =
+-            "https://support.google.com/chrome/topic/6069782";
++    protected static final String FALLBACK_SUPPORT_URL = "https://aeriumbrowser.com/";
+ 
+     private static @Nullable ProfileKeyedMap<HelpAndFeedbackLauncher> sProfileToLauncherMap;
+     private final HelpAndFeedbackLauncherDelegate mDelegate;
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ntp/IncognitoDescriptionView.java b/chrome/android/java/src/org/chromium/chrome/browser/ntp/IncognitoDescriptionView.java
+index 9b3f3fb2542324b2b7016cc2c4ca6a4967a16f56..1f953e570d3408c00db41474dda49793e628bf6c 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ntp/IncognitoDescriptionView.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ntp/IncognitoDescriptionView.java
+@@ -420,44 +420,10 @@ public class IncognitoDescriptionView extends LinearLayout {
+ 
+     /** Adjust the "Learn More" link. */
+     private void adjustLearnMore() {
+-        final String subtitleText =
+-                getContext().getString(R.string.new_tab_otr_subtitle_with_reading_list);
+-
+-        final ChromeClickableSpan learnMoreSpan =
+-                new ChromeClickableSpan(mLearnMore.getSpanColor(), (_) -> mLearnMore.callOnClick());
+-
+-        boolean learnMoreInSubtitle = mWidthDp > WIDE_LAYOUT_THRESHOLD_DP;
+-        mLearnMore.setVisibility(learnMoreInSubtitle ? View.GONE : View.VISIBLE);
+-
+-        if (!learnMoreInSubtitle) {
+-            // Format the "Learn more" link.
+-            SpannableString learnMoreLink =
+-                    new SpannableString(getContext().getString(R.string.learn_more));
+-            learnMoreLink.setSpan(learnMoreSpan, 0, learnMoreLink.length(), /* flags= */ 0);
+-            mLearnMore.setText(learnMoreLink);
+-
+-            // Revert to the original text.
+-            mSubtitle.setText(subtitleText);
+-            mSubtitle.setMovementMethod(null);
+-            mSubtitle.setOnSpanLongClickListener(/* listener= */ null);
+-            return;
+-        }
+-
+-        // Concatenate the original text with a clickable "Learn more" link.
+-        StringBuilder concatenatedText = new StringBuilder();
+-        concatenatedText.append(subtitleText);
+-        concatenatedText.append(" ");
+-        concatenatedText.append(getContext().getString(R.string.learn_more));
+-        SpannableString textWithLearnMoreLink = new SpannableString(concatenatedText.toString());
+-
+-        textWithLearnMoreLink.setSpan(
+-                learnMoreSpan,
+-                subtitleText.length() + 1,
+-                textWithLearnMoreLink.length(),
+-                /* flags= */ 0);
+-        mSubtitle.setText(textWithLearnMoreLink);
+-        mSubtitle.setMovementMethod(LinkMovementMethod.getInstance());
+-        mSubtitle.setOnSpanLongClickListener(v -> showContextMenu(v, LEARN_MORE_URL));
++        mLearnMore.setVisibility(View.GONE);
++        mSubtitle.setText(getContext().getString(R.string.new_tab_otr_subtitle_with_reading_list));
++        mSubtitle.setMovementMethod(null);
++        mSubtitle.setOnSpanLongClickListener(/* listener= */ null);
+     }
+ 
+     /** Adjust the Cookie Controls Card. */
+diff --git a/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/FallbackHelpAndFeedbackLauncherDelegate.java b/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/FallbackHelpAndFeedbackLauncherDelegate.java
+index e51d6455a82d1e04d115792944183b68aad9cad8..13a41ef605b8d762d042321a7300cd2b3e8b85ab 100644
+--- a/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/FallbackHelpAndFeedbackLauncherDelegate.java
++++ b/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/FallbackHelpAndFeedbackLauncherDelegate.java
+@@ -21,9 +21,7 @@ public class FallbackHelpAndFeedbackLauncherDelegate implements HelpAndFeedbackL
+     @Override
+     public void show(Activity activity, String helpContext, FeedbackCollector collector) {
+         Log.d(TAG, "Feedback data: %s", collector.getBundle());
+-        HelpAndFeedbackLauncherDelegate.launchFallbackSupportUri(
+-                activity,
+-                HelpAndFeedbackLauncherDelegate.getPLinkHelpUrlIfSupported(activity, helpContext));
++        HelpAndFeedbackLauncherDelegate.launchFallbackSupportUri(activity, /* url= */ null);
+     }
+ 
+     @Override
+diff --git a/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherDelegate.java b/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherDelegate.java
+index c8bde1b98abb4c4deddf48e5861b0e879136f7f9..27290753fb70234534d62659642969ecfb96c123 100644
+--- a/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherDelegate.java
++++ b/chrome/browser/feedback/android/java/src/org/chromium/chrome/browser/feedback/HelpAndFeedbackLauncherDelegate.java
+@@ -24,7 +24,7 @@ import java.util.List;
+ @NullMarked
+ public interface HelpAndFeedbackLauncherDelegate {
+     String TAG = "HelpAndFeedback";
+-    String FALLBACK_SUPPORT_URL = "https://support.google.com/chrome/topic/6069782";
++    String FALLBACK_SUPPORT_URL = "https://aeriumbrowser.com/";
+     String P_LINK_URL_PREFIX = "https://support.google.com/chrome/?p=";
+ 
+     /**
+diff --git a/chrome/browser/image_descriptions/android/java/src/org/chromium/chrome/browser/image_descriptions/ImageDescriptionsController.java b/chrome/browser/image_descriptions/android/java/src/org/chromium/chrome/browser/image_descriptions/ImageDescriptionsController.java
+index 52b2351edec8c265447e9542cd5bbb97bb46ad32..de7309b453a34afaa96c921d0a03d3b53d6641f2 100644
+--- a/chrome/browser/image_descriptions/android/java/src/org/chromium/chrome/browser/image_descriptions/ImageDescriptionsController.java
++++ b/chrome/browser/image_descriptions/android/java/src/org/chromium/chrome/browser/image_descriptions/ImageDescriptionsController.java
+@@ -21,7 +21,6 @@ import org.chromium.components.prefs.PrefService;
+ import org.chromium.components.user_prefs.UserPrefs;
+ import org.chromium.content_public.browser.WebContents;
+ import org.chromium.net.ConnectionType;
+-import org.chromium.ui.accessibility.AccessibilityState;
+ import org.chromium.ui.modaldialog.ModalDialogManager;
+ import org.chromium.ui.widget.Toast;
+ 
+@@ -176,7 +175,7 @@ public class ImageDescriptionsController {
+     }
+ 
+     public boolean shouldShowImageDescriptionsMenuItem() {
+-        return AccessibilityState.isKnownScreenReaderEnabled();
++        return false;
+     }
+ 
+     public boolean imageDescriptionsEnabled(Profile profile) {
+diff --git a/chrome/browser/lens/java/src/org/chromium/chrome/browser/lens/LensSupportStatusHelper.java b/chrome/browser/lens/java/src/org/chromium/chrome/browser/lens/LensSupportStatusHelper.java
+index 887dc4583050a740cad85c200b9141d5bd5a6824..cfda3356b8e0fffae46a6121b09b263f1c9c73a2 100644
+--- a/chrome/browser/lens/java/src/org/chromium/chrome/browser/lens/LensSupportStatusHelper.java
++++ b/chrome/browser/lens/java/src/org/chromium/chrome/browser/lens/LensSupportStatusHelper.java
+@@ -24,6 +24,7 @@ public class LensSupportStatusHelper {
+     public static final String LENS_OVERLAY_IMPL_WEBUI = "webui";
+ 
+     private static final String MIN_AGSA_VERSION_NAME_FOR_LENS_POSTCAPTURE = "10.65";
++    private static final boolean LENS_AVAILABLE = false;
+ 
+     /**
+      * Returns the Lens support status based on a set of application compatibility checks.
+@@ -35,7 +36,7 @@ public class LensSupportStatusHelper {
+      */
+     public static @Nullable @LensMetrics.LensSupportStatus Integer getLensSupportStatus(
+             @Nullable Profile profile, boolean isIncognito) {
+-        if (isIncognito || profile == null) {
++        if (!LENS_AVAILABLE || isIncognito || profile == null) {
+             return null;
+         }
+ 
+diff --git a/chrome/browser/ui/omnibox/omnibox_pedal_implementations.cc b/chrome/browser/ui/omnibox/omnibox_pedal_implementations.cc
+index 534ddef3138bc8b9b49e276c7879696653a00826..7aec5cdb54d2737f8a5cf9a678faafc0b7ad0f2c 100644
+--- a/chrome/browser/ui/omnibox/omnibox_pedal_implementations.cc
++++ b/chrome/browser/ui/omnibox/omnibox_pedal_implementations.cc
+@@ -2040,12 +2040,7 @@ GetPedalImplementations(OmniboxPedalProfileType profile_type,
+   if (!otr && !guest) {
+     add(new OmniboxPedalClearBrowsingData(/*incognito=*/false));
+   }
+-  add(new OmniboxPedalManagePasswords());
+-  add(new OmniboxPedalUpdateCreditCard());
+   add(new OmniboxPedalLaunchIncognito(otr_type));
+-  if (!base::android::device_info::is_automotive()) {
+-    add(new OmniboxPedalRunChromeSafetyCheck());
+-  }
+   add(new OmniboxPedalPlayChromeDinoGame());
+   add(new OmniboxPedalManageSiteSettings());
+   add(new OmniboxPedalManageChromeSettings());
