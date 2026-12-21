@@ -1234,8 +1234,10 @@ class BrowserSessionStore internal constructor(
 
     fun loadHomePageSettings(): HomePageSettings = HomePageRules.sanitize(
         HomePageSettings(
-            homeUrl = preferences.getString("home_page_url", "").orEmpty(),
-            newTabUrl = preferences.getString("new_tab_page_url", "").orEmpty(),
+            homeUrl = preferences.getString("home_page_url", "").orEmpty()
+                .ifBlank { GOAT_SEARCH_HOME_URL },
+            newTabUrl = preferences.getString("new_tab_page_url", "").orEmpty()
+                .ifBlank { GOAT_SEARCH_HOME_URL },
             openHomeInCurrentTab = preferences.getBoolean("open_home_in_current_tab", false),
         ),
     )
