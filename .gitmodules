@@ -1,0 +1,3 @@
+[submodule "engine/aerium-core"]
+	path = engine/aerium-core
+	url = https://github.com/liilsev/Goat-browser-core.git
