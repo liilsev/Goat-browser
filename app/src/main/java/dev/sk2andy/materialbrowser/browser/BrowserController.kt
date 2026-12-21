@@ -818,7 +818,7 @@ class BrowserController(
         private set
     var residentTabLimit by mutableIntStateOf(BrowserSessionResidencyRules.DEFAULT_LIMIT)
         private set
-    var searchEngine by mutableStateOf(SearchEngine.Google)
+    var searchEngine by mutableStateOf(SearchEngine.GoatSearch)
         private set
     var searchShortcuts by mutableStateOf<List<SearchShortcut>>(emptyList())
         private set
