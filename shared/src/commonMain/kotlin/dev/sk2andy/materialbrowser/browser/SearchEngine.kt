@@ -100,8 +100,7 @@ enum class SearchEngine(
         /** Only GOAT Search is exposed as a selectable search provider. Other values remain for legacy decoding. */
         val selectableEntries: List<SearchEngine> = listOf(GoatSearch)
 
-        fun fromStableId(stableId: String?): SearchEngine =
-            entries.firstOrNull { it.stableId == stableId } ?: GoatSearch
+        fun fromStableId(stableId: String?): SearchEngine = GoatSearch
     }
 }
 
