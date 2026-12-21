@@ -9622,6 +9622,27 @@ class BrowserController(
 
     fun shareSelectedPage() = sharePage(selectedTabId)
 
+    fun sendSelectedPageToReelRelay() {
+        val tab = tabs.firstOrNull { it.id == selectedTabId } ?: return
+        val url = BrowserUriPolicy.normalizeHttpUrl(tab.url) ?: return
+        val title = tab.title.trim().take(240)
+        val payload = buildString {
+            appendLine("GOAT_REELRELAY")
+            appendLine("Title: ${title.ifBlank { "Untitled page" }}")
+            appendLine("Content type: Auto-detect")
+            appendLine("Source: GOAT Browser")
+            append("URL: ")
+            append(url)
+        }
+        if (pageShare.launchText(payload) == PageShareResult.Unsupported) {
+            Toast.makeText(
+                activity,
+                activity.getString(R.string.toast_no_matching_app),
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
+
     fun copyLink(url: String) {
         val safeUrl = BrowserUriPolicy.normalizeHttpUrl(url) ?: return
         activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(
