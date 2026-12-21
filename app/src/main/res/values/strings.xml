@@ -1698,4 +1698,6 @@
     <string name="capsule_open_full_candy" translatable="false">Full GOAT</string>
     <string name="filter_import_format_candy" translatable="false">GOAT Rules v1</string>
     <string name="settings_menu_section_candy" translatable="false">GOAT</string>
+    <string name="color_palette_candy" translatable="false">GOAT</string>
+    <string name="page_error_play_candy_circuit" translatable="false">Play GOAT Circuit</string>
 </resources>
