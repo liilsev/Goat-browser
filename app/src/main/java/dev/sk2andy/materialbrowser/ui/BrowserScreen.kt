@@ -1015,6 +1015,7 @@ internal fun BrowserScreen(
                 controller.setSelectedDesktopView(!controller.isSelectedDesktopView)
             AddressBarLongPressAction.CopyUrl -> controller.copyLink(selectedTab.url)
             AddressBarLongPressAction.ShareUrl -> controller.shareSelectedPage()
+            AddressBarLongPressAction.SendToReelRelay -> controller.sendSelectedPageToReelRelay()
             AddressBarLongPressAction.Print -> controller.printSelectedPage()
             AddressBarLongPressAction.SendToAssistant ->
                 controller.summarizeSelectedPageWithAssistant()
