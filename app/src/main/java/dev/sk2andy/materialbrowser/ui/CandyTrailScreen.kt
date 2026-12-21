@@ -42,20 +42,20 @@ internal fun CandyTrailScreen(
     val resources = remember(context, LocalConfiguration.current) { context.resources }
     val rootView = LocalView.current
     val strings = CandyTrailStrings(
-        empty = stringResource(R.string.candy_trail_empty),
+        empty = stringResource(R.string.goat_trail_empty),
         nodeDescription = { isCurrent, title, host ->
             resources.getString(
                 if (isCurrent) {
-                    R.string.cd_candy_trail_current_node
+                    R.string.cd_goat_trail_current_node
                 } else {
-                    R.string.cd_candy_trail_node
+                    R.string.cd_goat_trail_node
                 },
                 title,
                 host,
             )
         },
         nodeActionsDescription = { title ->
-            resources.getString(R.string.cd_candy_trail_node_actions, title)
+            resources.getString(R.string.cd_goat_trail_node_actions, title)
         },
         forkStatus = { isOpen ->
             resources.getString(if (isOpen) R.string.fork_status_open else R.string.fork_status_closed)
@@ -63,9 +63,9 @@ internal fun CandyTrailScreen(
         forkDescription = { isOpen, title, host ->
             resources.getString(
                 if (isOpen) {
-                    R.string.cd_candy_trail_fork_open
+                    R.string.cd_goat_trail_fork_open
                 } else {
-                    R.string.cd_candy_trail_fork_closed
+                    R.string.cd_goat_trail_fork_closed
                 },
                 title,
                 host,
@@ -73,8 +73,8 @@ internal fun CandyTrailScreen(
         },
         forkUrlOnlyDisclaimer = stringResource(R.string.fork_url_only_disclaimer),
         forkFromHere = stringResource(R.string.action_fork_from_here),
-        close = stringResource(R.string.cd_close_candy_trail),
-        title = stringResource(R.string.candy_trail_title),
+        close = stringResource(R.string.cd_close_goat_trail),
+        title = stringResource(R.string.goat_trail_title),
         newTabTitle = stringResource(R.string.new_tab_title),
         zoomOut = stringResource(R.string.cd_zoom_out),
         resetZoom = stringResource(R.string.action_reset_zoom),
