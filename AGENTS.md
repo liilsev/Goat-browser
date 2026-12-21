@@ -1,4 +1,4 @@
-# Candy Browser agent guide
+# Goat Browser agent guide
 
 ## Start here
 
@@ -18,7 +18,7 @@
 | `ui/` | Compose screens, motion, layout, presentation rules |
 | `browser/` | Browser models, WebView policies, commands, permissions, integrations |
 | `data/` | Stores, repositories, persistence and deterministic data rules |
-| `blocking/` | Network/cosmetic filtering, Candy Rules, Privacy X-Ray |
+| `blocking/` | Network/cosmetic filtering, filtering rules, Privacy X-Ray |
 | `capsule/` | Site Capsule model, navigation, shortcuts and editor contracts |
 | `reader/` | Reader extraction, library, session and speech |
 
@@ -30,12 +30,11 @@
 - Reuse `BrowserUriPolicy`, permission origin rules, and existing filter validators for untrusted input.
 - Compare neighboring production code and mirrored tests before editing. Follow `$coding-style`.
 - Update feature docs when behavior, invariants, storage, or ownership changes. Keep feature `README.md` files as lookup tables.
+- During the Goat rebrand, distinguish user-facing product names from stable protocols, third-party attribution, license notices, and upstream compatibility identifiers. Rename code symbols and paths only together with every reference and corresponding test.
 
 ## Verification
 
-- Every agent session must use its own dedicated emulator for Android tests. Never share an
-  emulator or physical device between concurrent agent sessions. Set `ANDROID_SERIAL` for Gradle
-  device tests and pass the same explicit serial with `adb -s` for every ADB command.
+- Every agent session must use its own dedicated emulator for Android tests. Never share an emulator or physical device between concurrent agent sessions. Set `ANDROID_SERIAL` for Gradle device tests and pass the same explicit serial with `adb -s` for every ADB command.
 
 | Change | Minimum check |
 | --- | --- |
