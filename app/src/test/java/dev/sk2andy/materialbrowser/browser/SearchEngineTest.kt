@@ -5,10 +5,10 @@ import org.junit.Test
 
 class SearchEngineTest {
     @Test
-    fun `stable ids are unique and round trip`() {
+    fun `legacy saved engines migrate to GOAT Search`() {
         assertEquals(SearchEngine.entries.size, SearchEngine.entries.map(SearchEngine::stableId).toSet().size)
         SearchEngine.entries.forEach { engine ->
-            assertEquals(engine, SearchEngine.fromStableId(engine.stableId))
+            assertEquals(SearchEngine.GoatSearch, SearchEngine.fromStableId(engine.stableId))
         }
     }
 
