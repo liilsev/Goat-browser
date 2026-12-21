@@ -6291,13 +6291,10 @@ class BrowserController(
             setBlankTabIncognito(false)
             clearExternalNavigationAuthorization(selectedTabId)
             closeBrowserEngineSession(selectedTabId)
-
         } else if (!selectedTab.isFreshBlankTab) {
-            val previousTabId = selectedTabId
-            if (createTab(BLANK_URL, isIncognito = false) == previousTabId) {
-                submitAddress(BLANK_URL)
-            }
+            createTab(BLANK_URL, isIncognito = false)
         }
+        submitAddress(GOAT_SEARCH_HOME_URL)
     }
 
     fun updateHomePageSettings(settings: HomePageSettings) {
