@@ -99,7 +99,7 @@ private val AppIconOption.labelRes: Int
         AppIconOption.OutlineLight -> R.string.app_icon_outline_light
         AppIconOption.OutlineDark -> R.string.app_icon_outline_dark
         AppIconOption.Cookie, AppIconOption.CookieMaxed -> R.string.app_icon_cookie
-        AppIconOption.CottonCandy, AppIconOption.CottonCandyFreeform -> R.string.app_icon_cotton_candy
+        AppIconOption.CottonCandy, AppIconOption.CottonCandyFreeform -> R.string.app_icon_cotton_goat
         AppIconOption.Lemon, AppIconOption.LemonMaxed -> R.string.app_icon_lemon
         AppIconOption.Donut, AppIconOption.DonutMaxed -> R.string.app_icon_donut
         AppIconOption.JellyBeans -> R.string.app_icon_jelly_beans

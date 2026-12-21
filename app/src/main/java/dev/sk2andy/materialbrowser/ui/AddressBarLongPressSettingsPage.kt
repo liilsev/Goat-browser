@@ -114,7 +114,7 @@ internal fun AddressBarLongPressAction.labelRes(): Int = when (this) {
     AddressBarLongPressAction.NewPrivateTab -> R.string.command_new_incognito_tab_name
     AddressBarLongPressAction.OpenHistory -> R.string.action_history
     AddressBarLongPressAction.ParkAddressBar -> R.string.action_dock_address_bar
-    AddressBarLongPressAction.OpenCandyTrail -> R.string.action_open_candy_trail
+    AddressBarLongPressAction.OpenCandyTrail -> R.string.action_open_goat_trail
     AddressBarLongPressAction.CreateSiteCapsule -> R.string.action_add_site_capsule
 }
 
@@ -149,5 +149,5 @@ private fun AddressBarLongPressActionSection.labelRes(): Int = when (this) {
     AddressBarLongPressActionSection.Page -> R.string.browser_menu_page_group
     AddressBarLongPressActionSection.Tab -> R.string.settings_section_tabs
     AddressBarLongPressActionSection.Browser -> R.string.browser_menu_browser_group
-    AddressBarLongPressActionSection.Candy -> R.string.settings_menu_section_candy
+    AddressBarLongPressActionSection.Candy -> R.string.settings_menu_section_goat
 }

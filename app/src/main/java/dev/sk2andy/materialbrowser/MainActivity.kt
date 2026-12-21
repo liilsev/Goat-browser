@@ -1874,13 +1874,8 @@ open class MainActivity : AppCompatActivity() {
     }
 
     private fun openHomePageForLauncherLaunch(intent: Intent) {
-        if (
-            StartupPresentationRules.shouldOpenHomePage(
-                isLauncherLaunch = intent.action == Intent.ACTION_MAIN,
-                isOpenHomeOnStartupEnabled = browserController.isOpenHomeOnStartupEnabled,
-            )
-        ) {
-            browserController.openNormalHome()
+        if (intent.action == Intent.ACTION_MAIN) {
+            browserController.openHomePage()
         }
     }
 

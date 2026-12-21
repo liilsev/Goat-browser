@@ -449,7 +449,7 @@ internal fun PrivacyXRayContent(
         if (snapshot.domains.isEmpty()) {
             Text(
                 stringResource(
-                    if (usesGecko) R.string.privacy_gecko_no_candy_requests
+                    if (usesGecko) R.string.privacy_gecko_no_goat_requests
                     else R.string.privacy_xray_no_requests,
                 ),
                 style = MaterialTheme.typography.bodyMedium,
@@ -683,7 +683,7 @@ private fun PrivacyHero(
                     }
                     Text(
                         stringResource(
-                            if (usesGecko) R.string.privacy_gecko_candy_total_label
+                            if (usesGecko) R.string.privacy_gecko_goat_total_label
                             else R.string.privacy_xray_total_label,
                         ),
                         color = contentColor,
@@ -702,7 +702,7 @@ private fun PrivacyHero(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     stringResource(
-                        if (usesGecko) R.string.privacy_gecko_candy_scope_note
+                        if (usesGecko) R.string.privacy_gecko_goat_scope_note
                         else R.string.privacy_xray_scope_note,
                     ),
                     style = MaterialTheme.typography.bodySmall,
@@ -723,7 +723,7 @@ private fun PrivacyCategoryRows(
     if (categories.isEmpty()) {
         Text(
             stringResource(
-                if (usesGecko) R.string.privacy_gecko_no_candy_requests
+                if (usesGecko) R.string.privacy_gecko_no_goat_requests
                 else R.string.privacy_xray_no_requests,
             ),
             style = MaterialTheme.typography.bodyMedium,
@@ -977,7 +977,7 @@ private fun SiteProtectionCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 stringResource(
-                    if (usesGecko) R.string.privacy_gecko_candy_site_protection
+                    if (usesGecko) R.string.privacy_gecko_goat_site_protection
                     else R.string.privacy_site_protection,
                 ),
                 style = MaterialTheme.typography.titleMedium,

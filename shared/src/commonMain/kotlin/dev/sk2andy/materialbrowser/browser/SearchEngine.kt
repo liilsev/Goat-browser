@@ -13,6 +13,11 @@ enum class SearchEngine(
     private val searchUrl: String?,
     private val aiSearchUrl: String? = null,
 ) {
+    GoatSearch(
+        stableId = "goat-search",
+        displayName = "GOAT Search",
+        searchUrl = "https://www.goat-search.ai.studio/search?q=%s",
+    ),
     Google(
         stableId = "google",
         displayName = "Google",
@@ -92,13 +97,15 @@ enum class SearchEngine(
     }
 
     companion object {
-        fun fromStableId(stableId: String?): SearchEngine =
-            entries.firstOrNull { it.stableId == stableId } ?: Google
+        /** Only GOAT Search is exposed as a selectable search provider. Other values remain for legacy decoding. */
+        val selectableEntries: List<SearchEngine> = listOf(GoatSearch)
+
+        fun fromStableId(stableId: String?): SearchEngine = GoatSearch
     }
 }
 
 data class SearchSettings(
-    val searchEngine: SearchEngine = SearchEngine.Google,
+    val searchEngine: SearchEngine = SearchEngine.GoatSearch,
     val searxngInstanceUrl: String = "",
 )
 

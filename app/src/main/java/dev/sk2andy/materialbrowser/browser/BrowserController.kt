@@ -818,7 +818,7 @@ class BrowserController(
         private set
     var residentTabLimit by mutableIntStateOf(BrowserSessionResidencyRules.DEFAULT_LIMIT)
         private set
-    var searchEngine by mutableStateOf(SearchEngine.Google)
+    var searchEngine by mutableStateOf(SearchEngine.GoatSearch)
         private set
     var searchShortcuts by mutableStateOf<List<SearchShortcut>>(emptyList())
         private set
@@ -6291,13 +6291,10 @@ class BrowserController(
             setBlankTabIncognito(false)
             clearExternalNavigationAuthorization(selectedTabId)
             closeBrowserEngineSession(selectedTabId)
-
         } else if (!selectedTab.isFreshBlankTab) {
-            val previousTabId = selectedTabId
-            if (createTab(BLANK_URL, isIncognito = false) == previousTabId) {
-                submitAddress(BLANK_URL)
-            }
+            createTab(BLANK_URL, isIncognito = false)
         }
+        submitAddress(GOAT_SEARCH_HOME_URL)
     }
 
     fun updateHomePageSettings(settings: HomePageSettings) {
@@ -6305,33 +6302,26 @@ class BrowserController(
         store.saveHomePageSettings(homePageSettings)
     }
 
-    /** Explicit Home action only; startup and recovery keep their internal-page behavior. */
+    /** Home always opens GOAT Search directly; there is no browser-owned home screen. */
     fun openHomePage(): Boolean {
-        val settings = homePageSettings
-        if (settings.homeUrl.isEmpty() && !settings.openHomeInCurrentTab) return openNormalHome()
         leaveSiteCapsule()
-        submitAddress(settings.homeUrl)
+        submitAddress(GOAT_SEARCH_HOME_URL)
         return true
     }
 
     internal fun shouldFocusAddressOnNewTab(url: String = selectedTab.url): Boolean =
         isNewTabAddressFocusEnabled && url == BLANK_URL
 
-    /** User-requested empty tabs only; links, popups and engine bootstrap keep createTab. */
+    /** User-created regular tabs open GOAT Search directly; private tabs stay blank. */
     fun createUserTab(isIncognito: Boolean = selectedTab.isIncognito): String = createTab(
-        initialUrl = HomePageRules.newTabUrl(homePageSettings, isIncognito),
+        initialUrl = if (isIncognito) BLANK_URL else GOAT_SEARCH_HOME_URL,
         isIncognito = isIncognito,
     )
 
     fun openNormalHome(): Boolean {
         leaveSiteCapsule()
-        StartupHomeRules.reusableBlankTabId(activeTabs)?.let { tabId ->
-            pendingBootstrapRecoveryTabIds.remove(tabId)
-            if (selectedTabId != tabId) selectTab(tabId)
-            return true
-        }
-        val previousTabId = selectedTabId
-        return createTab(BLANK_URL, isIncognito = false) != previousTabId
+        submitAddress(GOAT_SEARCH_HOME_URL)
+        return true
     }
 
     fun upsertSiteCapsule(
@@ -15263,17 +15253,17 @@ class BrowserController(
             inlineMediaPlayerSeekBackwardSeconds = inlineMediaPlayerSeekSettings.backwardSeconds,
             inlineMediaPlayerSeekForwardSeconds = inlineMediaPlayerSeekSettings.forwardSeconds,
             inlineMediaPlayerActionLabel =
-                activity.getString(R.string.action_open_candy_player),
+                activity.getString(R.string.action_open_goat_player),
             inlineMediaPlayerPlayLabel =
-                activity.getString(R.string.action_candy_player_play),
+                activity.getString(R.string.action_goat_player_play),
             inlineMediaPlayerPauseLabel =
-                activity.getString(R.string.action_candy_player_pause),
+                activity.getString(R.string.action_goat_player_pause),
             inlineMediaPlayerSeekBackwardLabel =
-                activity.getString(R.string.action_candy_player_seek_backward, "{seconds}"),
+                activity.getString(R.string.action_goat_player_seek_backward, "{seconds}"),
             inlineMediaPlayerSeekForwardLabel =
-                activity.getString(R.string.action_candy_player_seek_forward, "{seconds}"),
+                activity.getString(R.string.action_goat_player_seek_forward, "{seconds}"),
             inlineMediaPlayerSeekLabel =
-                activity.getString(R.string.action_candy_player_seek),
+                activity.getString(R.string.action_goat_player_seek),
             inlineMediaPlayerEnterFullscreenLabel =
                 activity.getString(R.string.cd_expand_fullscreen_video),
             inlineMediaPlayerExitFullscreenLabel =
@@ -15283,11 +15273,11 @@ class BrowserController(
             inlineMediaPlayerCloseLabel =
                 activity.getString(R.string.cd_close_fullscreen_video),
             inlineMediaPlayerShowControlsLabel =
-                activity.getString(R.string.action_candy_player_show_controls),
+                activity.getString(R.string.action_goat_player_show_controls),
             inlineMediaPlayerHideControlsLabel =
-                activity.getString(R.string.action_candy_player_hide_controls),
+                activity.getString(R.string.action_goat_player_hide_controls),
             inlineMediaPlayerCaptionsLabel =
-                activity.getString(R.string.action_candy_player_captions),
+                activity.getString(R.string.action_goat_player_captions),
             inlineMediaPlayerCaptionsOffLabel =
                 activity.getString(R.string.privacy_policy_off),
             cssSafeAreaTopInsetPx = cssSafeAreaTopInsetPx,

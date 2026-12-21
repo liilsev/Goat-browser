@@ -40,6 +40,7 @@ import dev.sk2andy.materialbrowser.browser.SearchShortcutRules
 import dev.sk2andy.materialbrowser.browser.StatusBarScrollRules
 import dev.sk2andy.materialbrowser.browser.HomePageSettings
 import dev.sk2andy.materialbrowser.browser.HomePageRules
+import dev.sk2andy.materialbrowser.browser.GOAT_SEARCH_HOME_URL
 import dev.sk2andy.materialbrowser.browser.StartupAddressFocusMode
 import dev.sk2andy.materialbrowser.browser.SearxngRules
 import dev.sk2andy.materialbrowser.browser.SearxngSettings
@@ -1232,13 +1233,25 @@ class BrowserSessionStore internal constructor(
         preferences.edit().putString(KEY_FAVORITE_ANIMATION_SPEED, speed.wireValue).apply()
     }
 
-    fun loadHomePageSettings(): HomePageSettings = HomePageRules.sanitize(
-        HomePageSettings(
-            homeUrl = preferences.getString("home_page_url", "").orEmpty(),
-            newTabUrl = preferences.getString("new_tab_page_url", "").orEmpty(),
-            openHomeInCurrentTab = preferences.getBoolean("open_home_in_current_tab", false),
-        ),
-    )
+    fun loadHomePageSettings(): HomePageSettings {
+        val migrated = preferences.getBoolean(KEY_GOAT_SEARCH_HOME_MIGRATED, false)
+        if (!migrated) {
+            preferences.edit()
+                .putString("home_page_url", GOAT_SEARCH_HOME_URL)
+                .putString("new_tab_page_url", GOAT_SEARCH_HOME_URL)
+                .putBoolean(KEY_GOAT_SEARCH_HOME_MIGRATED, true)
+                .apply()
+        }
+        return HomePageRules.sanitize(
+            HomePageSettings(
+                homeUrl = preferences.getString("home_page_url", GOAT_SEARCH_HOME_URL).orEmpty()
+                    .ifBlank { GOAT_SEARCH_HOME_URL },
+                newTabUrl = preferences.getString("new_tab_page_url", GOAT_SEARCH_HOME_URL).orEmpty()
+                    .ifBlank { GOAT_SEARCH_HOME_URL },
+                openHomeInCurrentTab = preferences.getBoolean("open_home_in_current_tab", false),
+            ),
+        )
+    }
 
     fun saveHomePageSettings(settings: HomePageSettings) {
         val sanitized = HomePageRules.sanitize(settings)
@@ -1800,6 +1813,7 @@ class BrowserSessionStore internal constructor(
             "pending_tab_clear_on_task_removal"
         const val KEY_RESIDENT_TAB_LIMIT = "resident_tab_limit"
         const val KEY_SEARCH_ENGINE = "search_engine"
+        private const val KEY_GOAT_SEARCH_HOME_MIGRATED = "goat_search_home_migrated"
         const val KEY_SEARCH_SHORTCUTS = "search_shortcuts"
         const val KEY_PAGE_TRANSLATION_PROVIDER = "page_translation_provider"
         const val KEY_SEARXNG_INSTANCE_URL = "searxng_instance_url"

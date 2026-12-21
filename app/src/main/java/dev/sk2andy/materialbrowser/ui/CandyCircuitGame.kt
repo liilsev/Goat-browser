@@ -154,7 +154,7 @@ internal fun CandyCircuitGame(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = stringResource(R.string.page_error_candy_circuit_title),
+                text = stringResource(R.string.page_error_goat_circuit_title),
                 modifier = Modifier.semantics { heading() },
                 style = MaterialTheme.typography.displaySmall.merge(
                     TextStyle(
@@ -218,7 +218,7 @@ internal fun CandyCircuitGame(
             CircuitRecordProgress(game)
             Spacer(Modifier.height(10.dp))
             Text(
-                text = stringResource(R.string.page_error_candy_circuit_instruction),
+                text = stringResource(R.string.page_error_goat_circuit_instruction),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

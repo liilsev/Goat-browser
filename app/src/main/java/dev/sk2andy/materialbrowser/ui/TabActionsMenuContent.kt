@@ -24,7 +24,7 @@ internal object AndroidTabActionsMenuResources : TabActionsMenuResources {
             TabActionsMenuLabel.OpenExternal -> R.string.action_open_in_app
             TabActionsMenuLabel.Print -> R.string.action_print
             TabActionsMenuLabel.MuteDomain -> R.string.action_mute_domain
-            TabActionsMenuLabel.CandyTrail -> R.string.action_open_candy_trail
+            TabActionsMenuLabel.CandyTrail -> R.string.action_open_goat_trail
             TabActionsMenuLabel.AddSiteCapsule -> R.string.action_add_site_capsule
             TabActionsMenuLabel.Summarize -> R.string.action_summarize
             TabActionsMenuLabel.Snooze -> R.string.action_snooze_tab

@@ -66,7 +66,7 @@ internal object AndroidBrowserMenuSettingsResources : BrowserMenuSettingsResourc
             BrowserMenuConfigurationSection.Page -> R.string.browser_menu_page_group
             BrowserMenuConfigurationSection.Toppings -> R.string.browser_menu_toppings_group
             BrowserMenuConfigurationSection.Extensions -> R.string.settings_menu_section_extensions
-            BrowserMenuConfigurationSection.Candy -> R.string.settings_menu_section_candy
+            BrowserMenuConfigurationSection.Candy -> R.string.settings_menu_section_goat
             BrowserMenuConfigurationSection.Browser -> R.string.browser_menu_browser_group
             BrowserMenuConfigurationSection.TabSwitcher -> R.string.settings_menu_section_tab_switcher
         },
@@ -184,7 +184,7 @@ private fun BrowserMenuEntry.labelResource(): Int = when (this) {
     BrowserMenuEntry.StatusBarScroll -> R.string.settings_status_bar_scroll_title
     BrowserMenuEntry.ToppingCommands -> R.string.settings_menu_entry_topping_commands
     BrowserMenuEntry.FirefoxPageActions -> R.string.settings_menu_entry_firefox_page_actions
-    BrowserMenuEntry.CandyTrail -> R.string.action_open_candy_trail
+    BrowserMenuEntry.CandyTrail -> R.string.action_open_goat_trail
     BrowserMenuEntry.Constellations -> R.string.constellations_title
     BrowserMenuEntry.WebAnnotations -> R.string.web_annotation_title
     BrowserMenuEntry.AddSiteCapsule -> R.string.action_add_site_capsule
