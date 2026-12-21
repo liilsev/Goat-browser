@@ -43,7 +43,7 @@ internal fun AddressSearchEnginePicker(
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            SearchEngine.entries.forEach { engine ->
+            SearchEngine.selectableEntries.forEach { engine ->
                 DropdownMenuItem(
                     text = { Text(engine.displayName) },
                     leadingIcon = if (engine == current) {
