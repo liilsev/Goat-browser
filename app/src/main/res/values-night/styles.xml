@@ -5,11 +5,14 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="colorPrimary">#D0BCFF</item>
-        <item name="colorPrimaryDark">#D0BCFF</item>
-        <item name="colorAccent">#D0BCFF</item>
+        <item name="android:windowSplashScreenBackground">#100B1E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/goat_logo_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#100B1E</item>
+        <item name="android:windowSplashScreenAnimationDuration">650</item>
+        <item name="colorPrimary">#C4B5FD</item>
+        <item name="colorPrimaryDark">#A78BFA</item>
+        <item name="colorAccent">#A78BFA</item>
     </style>
-
     <style name="Theme.MaterialBrowser.MediaRouteButton" parent="Theme.MaterialBrowser">
         <item name="android:colorBackground">@android:color/black</item>
     </style>
