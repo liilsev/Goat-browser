@@ -296,7 +296,7 @@ private fun CapsuleChrome(
                 color = MaterialTheme.colorScheme.primaryContainer,
             ) {
                 Text(
-                    stringResource(R.string.capsule_open_full_candy),
+                    stringResource(R.string.capsule_open_full_goat),
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
