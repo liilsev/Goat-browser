@@ -1,1 +1,1 @@
-Trigger the Aerium Core vendor workflow.
+Trigger corrected Aerium Core import; replace submodule with vendored files.
