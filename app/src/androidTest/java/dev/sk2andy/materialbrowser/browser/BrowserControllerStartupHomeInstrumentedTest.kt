@@ -33,7 +33,7 @@ class BrowserControllerStartupHomeInstrumentedTest {
     }
 
     @Test
-    fun startupHomeKeepsRestoredTabAndDoesNotDuplicateBlankTab() {
+    fun startupHomeNavigatesRestoredTabDirectlyToGoatSearch() {
         activityRule.scenario.onActivity { activity ->
             val restoredTab = BrowserTab(
                 id = "restored",
@@ -48,19 +48,19 @@ class BrowserControllerStartupHomeInstrumentedTest {
 
             assertTrue(browserController.openNormalHome())
 
-            assertEquals(2, browserController.activeTabs.size)
+            assertEquals(1, browserController.activeTabs.size)
             assertTrue(browserController.activeTabs.any { it.id == restoredTab.id })
-            assertTrue(browserController.selectedTab.isFreshBlankTab)
+            assertEquals(GOAT_SEARCH_HOME_URL, browserController.selectedTab.url)
 
             assertTrue(browserController.openNormalHome())
 
-            assertEquals(2, browserController.activeTabs.size)
-            assertTrue(browserController.selectedTab.isFreshBlankTab)
+            assertEquals(1, browserController.activeTabs.size)
+            assertEquals(GOAT_SEARCH_HOME_URL, browserController.selectedTab.url)
         }
     }
 
     @Test
-    fun startupHomeOpensBeyondFiftyRestoredTabs() {
+    fun startupHomeUsesSelectedTabEvenWithMoreThanFiftyRestoredTabs() {
         activityRule.scenario.onActivity { activity ->
             val restoredTabs = List(51) { index ->
                 BrowserTab(
@@ -78,9 +78,9 @@ class BrowserControllerStartupHomeInstrumentedTest {
 
             assertTrue(browserController.openNormalHome())
 
-            assertEquals(52, browserController.activeTabs.size)
-            assertFalse(selectedTab.id == browserController.selectedTabId)
-            assertTrue(browserController.selectedTab.isFreshBlankTab)
+            assertEquals(51, browserController.activeTabs.size)
+            assertEquals(selectedTab.id, browserController.selectedTabId)
+            assertEquals(GOAT_SEARCH_HOME_URL, browserController.selectedTab.url)
         }
     }
 }
