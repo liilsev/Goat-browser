@@ -675,7 +675,7 @@ private fun BrowserFeatureMenuLabelKey.androidStringResource(): Int = when (this
     -> R.string.action_mute_domain
     BrowserFeatureMenuLabelKey.EnableStatusBarScrollForDomain -> R.string.settings_status_bar_scroll_enable_for_domain
     BrowserFeatureMenuLabelKey.DisableStatusBarScrollForDomain -> R.string.settings_status_bar_scroll_disable_for_domain
-    BrowserFeatureMenuLabelKey.CandyTrail -> R.string.action_open_candy_trail
+    BrowserFeatureMenuLabelKey.CandyTrail -> R.string.action_open_goat_trail
     BrowserFeatureMenuLabelKey.Constellations -> R.string.constellations_title
     BrowserFeatureMenuLabelKey.WebAnnotations -> R.string.web_annotation_title
     BrowserFeatureMenuLabelKey.AddSiteCapsule -> R.string.action_add_site_capsule
