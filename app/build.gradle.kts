@@ -198,8 +198,8 @@ val releaseNotesImageFiles = providers.provider {
     }
 }
 val debugApplicationIdSuffix =
-    providers.gradleProperty("candy.debugApplicationIdSuffix").orElse(".linkpeek")
-val debugAppLabel = providers.gradleProperty("candy.debugAppLabel").orElse("GOAT Link Peek")
+    providers.gradleProperty("candy.debugApplicationIdSuffix").orElse("")
+val debugAppLabel = providers.gradleProperty("candy.debugAppLabel").orElse("Goat Browser")
 val localReleaseApplicationIdSuffix =
     providers.gradleProperty("candy.localReleaseApplicationIdSuffix")
         .orElse(".local")
@@ -228,7 +228,7 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "dev.sk2andy.materialbrowser"
+        applicationId = "com.goat.browser"
         minSdk = 31
         targetSdk = 36
         versionCode = candyVersionCode.get().toInt()
@@ -270,7 +270,7 @@ android {
         create("foss") {
             dimension = "distribution"
             applicationIdSuffix = ".foss"
-            manifestPlaceholders["appLabel"] = "GOAT FOSS"
+            manifestPlaceholders["appLabel"] = "Goat Browser"
             buildConfigField("boolean", "FOSS_DISTRIBUTION", "true")
             proguardFile("proguard-foss-rules.pro")
         }
@@ -278,7 +278,7 @@ android {
         create("systemwebview") {
             dimension = "distribution"
             applicationIdSuffix = ".systemwebview"
-            manifestPlaceholders["appLabel"] = "GOAT System WebView"
+            manifestPlaceholders["appLabel"] = "Goat Browser"
             manifestPlaceholders["performanceDiagnosticsEnabled"] = "false"
             buildConfigField("boolean", "SYSTEM_WEBVIEW_ONLY", "true")
         }
@@ -342,7 +342,7 @@ android {
         create("userCaDebug") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".ca.debug"
-            manifestPlaceholders["appLabel"] = "GOAT CA Debug"
+            manifestPlaceholders["appLabel"] = "Goat Browser"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -352,7 +352,7 @@ android {
         create("userCaRelease") {
             initWith(getByName("release"))
             applicationIdSuffix = ".ca"
-            manifestPlaceholders["appLabel"] = "GOAT CA"
+            manifestPlaceholders["appLabel"] = "Goat Browser"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -369,7 +369,7 @@ android {
         create("userCaNightly") {
             initWith(getByName("userCaRelease"))
             applicationIdSuffix = ".ca.nightly"
-            manifestPlaceholders["appLabel"] = "GOAT CA Nightly"
+            manifestPlaceholders["appLabel"] = "Goat Browser"
             buildConfigField("boolean", "NIGHTLY_BUILD", "true")
             matchingFallbacks += listOf("release")
         }
@@ -433,9 +433,9 @@ androidComponents {
     onVariants { variant ->
         if (variant.buildType == "nightly") {
             val appLabel = when (variant.productFlavors.toMap()["distribution"]) {
-                "full" -> "GOAT Browser Nightly"
-                "foss" -> "GOAT FOSS Nightly"
-                "systemwebview" -> "GOAT System WebView Nightly"
+                "full" -> "Goat Browser"
+                "foss" -> "Goat Browser"
+                "systemwebview" -> "Goat Browser"
                 else -> error("Unknown nightly distribution: ${variant.name}")
             }
             variant.manifestPlaceholders.put("appLabel", appLabel)
