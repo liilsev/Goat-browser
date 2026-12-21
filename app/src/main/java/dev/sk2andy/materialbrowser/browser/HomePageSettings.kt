@@ -3,9 +3,11 @@ package dev.sk2andy.materialbrowser.browser
 import dev.sk2andy.materialbrowser.browser.integration.BrowserUriPolicy
 import java.net.URI
 
+const val GOAT_SEARCH_HOME_URL = "https://www.goat-search.ai.studio/"
+
 data class HomePageSettings(
-    val homeUrl: String = "",
-    val newTabUrl: String = "",
+    val homeUrl: String = GOAT_SEARCH_HOME_URL,
+    val newTabUrl: String = GOAT_SEARCH_HOME_URL,
     val openHomeInCurrentTab: Boolean = false,
 )
 
