@@ -1513,7 +1513,7 @@ private fun StudioTypeFilter.label(): String = stringResource(
 @Composable
 private fun CandyImportFormat.label(): String = stringResource(
     when (this) {
-        CandyImportFormat.CandyRulesV1 -> R.string.filter_import_format_candy
+        CandyImportFormat.CandyRulesV1 -> R.string.filter_import_format_goat
         CandyImportFormat.AdblockCompatible -> R.string.filter_import_format_adblock
     },
 )
