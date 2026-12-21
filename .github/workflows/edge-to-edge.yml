@@ -1,7 +1,9 @@
 name: GOAT Browser Android build
 
 on:
+  # Build the PR branch whenever its head is updated.
   pull_request:
+    types: [opened, synchronize, reopened]
   push:
     branches:
       - main
