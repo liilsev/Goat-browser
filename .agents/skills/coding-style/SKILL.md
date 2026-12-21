@@ -1,9 +1,9 @@
 ---
 name: coding-style
-description: Apply Candy Browser's project-specific Kotlin, Jetpack Compose, Android/WebView, testing, and generator conventions. Use for any production-code, test, build-script, filter-asset, refactor, review, or bug-fix change in this repository.
+description: Apply Goat Browser's project-specific Kotlin, Jetpack Compose, Android/WebView, testing, and generator conventions. Use for any production-code, test, build-script, filter-asset, refactor, review, or bug-fix change in this repository.
 ---
 
-# Candy Browser coding style
+# Goat Browser coding style
 
 ## Reference lookup
 
@@ -26,3 +26,8 @@ description: Apply Candy Browser's project-specific Kotlin, Jetpack Compose, And
 | 4 | Implement smallest coherent change | Deterministic policy remains outside Android/Compose wiring where possible |
 | 5 | Run checks routed by [`AGENTS.md`](../../../AGENTS.md#verification) | Relevant checks pass or exact blocker is reported |
 | 6 | Update matching feature docs | Changed behavior, invariant, storage or ownership is discoverable |
+
+During the Goat rebrand, update source symbols, paths, manifests, generated resources,
+fixtures, tests, and build references as one coherent change. Preserve third-party
+notices, license history, public protocols, and upstream compatibility endpoints;
+do not use blind repository-wide text replacement.

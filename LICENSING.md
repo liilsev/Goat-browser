@@ -2,7 +2,7 @@
 
 | Scope | Terms |
 | --- | --- |
-| Candy Browser first-party source | PolyForm Noncommercial License 1.0.0; see `LICENSE` |
+| Goat Browser first-party source (derived from the upstream Candy Browser project) | PolyForm Noncommercial License 1.0.0; see `LICENSE` |
 | Third-party code, dependencies, models, filter data, and vendored assets | Their respective licenses and notices remain applicable |
 | Copies previously released under MPL 2.0 or another license | This migration does not revoke rights already granted under those licenses |
 
