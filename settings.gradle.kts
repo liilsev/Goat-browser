@@ -27,7 +27,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MaterialBrowser"
+rootProject.name = "GOATBrowser"
 include(":app")
 include(":shared")
 
