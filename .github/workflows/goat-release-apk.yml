@@ -1,0 +1,89 @@
+name: GOAT Browser signed release APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goat-browser-release-apk
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build signed Goat Browser release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out GOAT Browser
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: goat-search-defaults
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK platform 37.2
+        run: sdkmanager "platforms;android-37.2"
+
+      - name: Restore release signing key
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CANDY_RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.CANDY_RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.CANDY_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.CANDY_RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "Missing GitHub Actions secret: $name" >&2
+              exit 1
+            fi
+          done
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/goat-release.jks"
+          chmod 600 "$RUNNER_TEMP/goat-release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/goat-release.jks" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "CANDY_RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/goat-release.jks" >> "$GITHUB_ENV"
+          echo "CANDY_RELEASE_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "CANDY_RELEASE_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "CANDY_RELEASE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        run: |
+          ./gradlew --no-daemon --max-workers=1 \
+            -Pcandy.releaseNotesFile=release-notes/0.50.0.md \
+            :app:assembleFullRelease
+
+      - name: Verify release APK
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/full/release/app-full-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
+          "$APKSIGNER" verify --verbose "$APK"
+          mkdir -p release-output
+          cp "$APK" release-output/Goat-Browser-0.50.0-release.apk
+          sha256sum release-output/Goat-Browser-0.50.0-release.apk > release-output/Goat-Browser-0.50.0-release.apk.sha256
+
+      - name: Upload signed release APK
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.2
+        with:
+          name: goat-browser-release-apk
+          path: release-output/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/goat-release.jks"
