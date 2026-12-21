@@ -103,8 +103,8 @@ abstract class GenerateSystemWebViewThirdPartyNotices : DefaultTask() {
         val generated = source
             .removeRange(startIndex, endIndex)
             .replace(
-                "This inventory reflects the full release runtime classpath for Candy Browser.",
-                "This inventory reflects the System WebView release runtime classpath for Candy Browser.",
+                "This inventory reflects the full release runtime classpath for Goat Browser.",
+                "This inventory reflects the System WebView release runtime classpath for Goat Browser.",
             )
         check("Gecko default extensions" !in generated && ".xpi" !in generated.lowercase()) {
             "System WebView notices still describe Gecko extension packages."
@@ -135,58 +135,58 @@ fun releaseSigningValue(propertyName: String, environmentVariable: String): Stri
 
 fun validatedApplicationIdSuffix(value: String): String {
     require(value.matches(Regex("""\.[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*"""))) {
-        "candy.localReleaseApplicationIdSuffix must start with '.' and contain valid ID segments."
+        "goat.localReleaseApplicationIdSuffix must start with '.' and contain valid ID segments."
     }
     return value
 }
 
 fun validatedAppLabel(value: String): String {
     require(value.isNotBlank() && value.none(Char::isISOControl)) {
-        "candy.localReleaseAppLabel must contain visible text without control characters."
+        "goat.localReleaseAppLabel must contain visible text without control characters."
     }
     return value
 }
 
 val releaseSigningValues = mapOf(
-    "storeFile" to releaseSigningValue("storeFile", "CANDY_RELEASE_KEYSTORE_PATH"),
-    "storePassword" to releaseSigningValue("storePassword", "CANDY_RELEASE_STORE_PASSWORD"),
-    "keyAlias" to releaseSigningValue("keyAlias", "CANDY_RELEASE_KEY_ALIAS"),
-    "keyPassword" to releaseSigningValue("keyPassword", "CANDY_RELEASE_KEY_PASSWORD"),
+    "storeFile" to releaseSigningValue("storeFile", "GOAT_RELEASE_KEYSTORE_PATH"),
+    "storePassword" to releaseSigningValue("storePassword", "GOAT_RELEASE_STORE_PASSWORD"),
+    "keyAlias" to releaseSigningValue("keyAlias", "GOAT_RELEASE_KEY_ALIAS"),
+    "keyPassword" to releaseSigningValue("keyPassword", "GOAT_RELEASE_KEY_PASSWORD"),
 )
 val missingReleaseSigningValues = releaseSigningValues.filterValues { it == null }.keys
 val hasReleaseSigning = missingReleaseSigningValues.isEmpty()
 val playUploadSigningValues = mapOf(
     "storeFile" to releaseSigningValue(
         "playStoreFile",
-        "CANDY_PLAY_UPLOAD_KEYSTORE_PATH",
+        "GOAT_PLAY_UPLOAD_KEYSTORE_PATH",
     ),
     "storePassword" to releaseSigningValue(
         "playStorePassword",
-        "CANDY_PLAY_UPLOAD_STORE_PASSWORD",
+        "GOAT_PLAY_UPLOAD_STORE_PASSWORD",
     ),
-    "keyAlias" to releaseSigningValue("playKeyAlias", "CANDY_PLAY_UPLOAD_KEY_ALIAS"),
+    "keyAlias" to releaseSigningValue("playKeyAlias", "GOAT_PLAY_UPLOAD_KEY_ALIAS"),
     "keyPassword" to releaseSigningValue(
         "playKeyPassword",
-        "CANDY_PLAY_UPLOAD_KEY_PASSWORD",
+        "GOAT_PLAY_UPLOAD_KEY_PASSWORD",
     ),
 )
 val missingPlayUploadSigningValues = playUploadSigningValues.filterValues { it == null }.keys
 val hasPlayUploadSigning = missingPlayUploadSigningValues.isEmpty()
-val candyVersionCode = providers.gradleProperty("candy.versionCode").orElse("1")
-val candyVersionName = providers.gradleProperty("candy.versionName").orElse("0.1")
-val playNightly = providers.gradleProperty("candy.playNightly")
+val goatVersionCode = providers.gradleProperty("goat.versionCode").orElse("1")
+val goatVersionName = providers.gradleProperty("goat.versionName").orElse("0.1")
+val playNightly = providers.gradleProperty("goat.playNightly")
     .map(String::toBooleanStrict)
     .orElse(false)
-val candyReleaseNotesFile = providers.gradleProperty("candy.releaseNotesFile")
-    .orElse(candyVersionName.map { version -> "release-notes/$version.md" })
+val goatReleaseNotesFile = providers.gradleProperty("goat.releaseNotesFile")
+    .orElse(goatVersionName.map { version -> "release-notes/$version.md" })
 val releaseNotesImageSyntax = Regex("""!\[([^]]+)]\(([^)]+)\)""")
 val releaseNotesImageFiles = providers.provider {
-    val notes = rootProject.file(candyReleaseNotesFile.get())
+    val notes = rootProject.file(goatReleaseNotesFile.get())
     if (!notes.isFile) {
         emptyList()
     } else {
         val prefix = "https://raw.githubusercontent.com/sk2andy/candy-browser/" +
-            "v${candyVersionName.get()}/docs/screenshots/"
+            "v${goatVersionName.get()}/docs/screenshots/"
         releaseNotesImageSyntax.findAll(notes.readText(Charsets.UTF_8))
             .mapNotNull { match ->
                 match.groupValues[2]
@@ -198,26 +198,26 @@ val releaseNotesImageFiles = providers.provider {
     }
 }
 val debugApplicationIdSuffix =
-    providers.gradleProperty("candy.debugApplicationIdSuffix").orElse(".linkpeek")
-val debugAppLabel = providers.gradleProperty("candy.debugAppLabel").orElse("Candy Link Peek")
+    providers.gradleProperty("goat.debugApplicationIdSuffix").orElse(".linkpeek")
+val debugAppLabel = providers.gradleProperty("goat.debugAppLabel").orElse("Goat Browser Debug")
 val localReleaseApplicationIdSuffix =
-    providers.gradleProperty("candy.localReleaseApplicationIdSuffix")
+    providers.gradleProperty("goat.localReleaseApplicationIdSuffix")
         .orElse(".local")
         .map(::validatedApplicationIdSuffix)
 val localReleaseAppLabel =
-    providers.gradleProperty("candy.localReleaseAppLabel")
-        .orElse("Candy Browser Local")
+    providers.gradleProperty("goat.localReleaseAppLabel")
+        .orElse("Goat Browser Local")
         .map(::validatedAppLabel)
-val releaseAbi = providers.gradleProperty("candy.releaseAbi").map { value ->
+val releaseAbi = providers.gradleProperty("goat.releaseAbi").map { value ->
     require(value == "arm64-v8a") {
-        "candy.releaseAbi must be arm64-v8a."
+        "goat.releaseAbi must be arm64-v8a."
     }
     value
 }
-val compressNativeLibs = providers.gradleProperty("candy.compressNativeLibs")
+val compressNativeLibs = providers.gradleProperty("goat.compressNativeLibs")
     .map(String::toBooleanStrict)
     .orElse(false)
-val performanceDiagnostics = providers.gradleProperty("candy.performanceDiagnostics")
+val performanceDiagnostics = providers.gradleProperty("goat.performanceDiagnostics")
     .map(String::toBooleanStrict)
     .orElse(false)
 
@@ -231,8 +231,8 @@ android {
         applicationId = "dev.sk2andy.materialbrowser"
         minSdk = 31
         targetSdk = 36
-        versionCode = candyVersionCode.get().toInt()
-        versionName = candyVersionName.get()
+        versionCode = goatVersionCode.get().toInt()
+        versionName = goatVersionName.get()
         manifestPlaceholders["appLabel"] = "@string/app_name"
         manifestPlaceholders["networkSecurityConfig"] = "@xml/network_security_config"
         buildConfigField("boolean", "ENABLE_GITHUB_UPDATES", "false")
@@ -250,7 +250,7 @@ android {
         )
         manifestPlaceholders["performanceDiagnosticsEnabled"] =
             performanceDiagnostics.get().toString()
-        buildConfigField("String", "RELEASE_NOTES_VERSION", "\"${candyVersionName.get()}\"")
+        buildConfigField("String", "RELEASE_NOTES_VERSION", "\"${goatVersionName.get()}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -270,7 +270,7 @@ android {
         create("foss") {
             dimension = "distribution"
             applicationIdSuffix = ".foss"
-            manifestPlaceholders["appLabel"] = "Candy FOSS"
+            manifestPlaceholders["appLabel"] = "Goat FOSS"
             buildConfigField("boolean", "FOSS_DISTRIBUTION", "true")
             proguardFile("proguard-foss-rules.pro")
         }
@@ -278,7 +278,7 @@ android {
         create("systemwebview") {
             dimension = "distribution"
             applicationIdSuffix = ".systemwebview"
-            manifestPlaceholders["appLabel"] = "Candy System WebView"
+            manifestPlaceholders["appLabel"] = "Goat System WebView"
             manifestPlaceholders["performanceDiagnosticsEnabled"] = "false"
             buildConfigField("boolean", "SYSTEM_WEBVIEW_ONLY", "true")
         }
@@ -342,7 +342,7 @@ android {
         create("userCaDebug") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".ca.debug"
-            manifestPlaceholders["appLabel"] = "Candy CA Debug"
+            manifestPlaceholders["appLabel"] = "Goat CA Debug"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -352,7 +352,7 @@ android {
         create("userCaRelease") {
             initWith(getByName("release"))
             applicationIdSuffix = ".ca"
-            manifestPlaceholders["appLabel"] = "Candy CA"
+            manifestPlaceholders["appLabel"] = "Goat CA"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -369,7 +369,7 @@ android {
         create("userCaNightly") {
             initWith(getByName("userCaRelease"))
             applicationIdSuffix = ".ca.nightly"
-            manifestPlaceholders["appLabel"] = "Candy CA Nightly"
+            manifestPlaceholders["appLabel"] = "Goat CA Nightly"
             buildConfigField("boolean", "NIGHTLY_BUILD", "true")
             matchingFallbacks += listOf("release")
         }
@@ -433,9 +433,9 @@ androidComponents {
     onVariants { variant ->
         if (variant.buildType == "nightly") {
             val appLabel = when (variant.productFlavors.toMap()["distribution"]) {
-                "full" -> "Candy Browser Nightly"
-                "foss" -> "Candy FOSS Nightly"
-                "systemwebview" -> "Candy System WebView Nightly"
+                "full" -> "Goat Browser Nightly"
+                "foss" -> "Goat FOSS Nightly"
+                "systemwebview" -> "Goat System WebView Nightly"
                 else -> error("Unknown nightly distribution: ${variant.name}")
             }
             variant.manifestPlaceholders.put("appLabel", appLabel)
@@ -539,15 +539,15 @@ tasks.matching { task ->
 val validateReleaseNotes by tasks.registering {
     group = "verification"
     description = "Validates the Markdown release notes packaged into the app."
-    val releaseNotes = candyReleaseNotesFile.map(rootProject::file)
-    inputs.property("releaseNotesVersion", candyVersionName)
-    inputs.property("releaseNotesPath", candyReleaseNotesFile)
+    val releaseNotes = goatReleaseNotesFile.map(rootProject::file)
+    inputs.property("releaseNotesVersion", goatVersionName)
+    inputs.property("releaseNotesPath", goatReleaseNotesFile)
     inputs.file(releaseNotes)
 
     doLast {
-        val version = candyVersionName.get()
+        val version = goatVersionName.get()
         val expectedPath = "release-notes/$version.md"
-        val configuredPath = candyReleaseNotesFile.get().replace('\\', '/')
+        val configuredPath = goatReleaseNotesFile.get().replace('\\', '/')
         check(configuredPath == expectedPath) {
             "Release notes must use the version-matched path $expectedPath, got $configuredPath."
         }
@@ -616,7 +616,7 @@ val validateReleaseNotes by tasks.registering {
 val generateReleaseNotesAsset by tasks.registering(Sync::class) {
     dependsOn(validateReleaseNotes)
     inputs.files(releaseNotesImageFiles)
-    from(candyReleaseNotesFile.map(rootProject::file)) {
+    from(goatReleaseNotesFile.map(rootProject::file)) {
         rename { "candy_release_notes.md" }
     }
     from(releaseNotesImageFiles) {
@@ -638,7 +638,7 @@ val validateReleaseSigning by tasks.registering {
     doLast {
         check(missingReleaseSigningValues.isEmpty()) {
             "Missing release signing values: ${missingReleaseSigningValues.sorted().joinToString()}. " +
-                "Configure keystore.properties or the CANDY_RELEASE_* environment variables."
+                "Configure keystore.properties or the GOAT_RELEASE_* environment variables."
         }
 
         val keystoreFile = rootProject.file(requireNotNull(releaseSigningValues["storeFile"]))
