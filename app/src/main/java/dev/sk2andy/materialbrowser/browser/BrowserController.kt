@@ -6305,33 +6305,26 @@ class BrowserController(
         store.saveHomePageSettings(homePageSettings)
     }
 
-    /** Explicit Home action only; startup and recovery keep their internal-page behavior. */
+    /** Home always opens GOAT Search directly; there is no browser-owned home screen. */
     fun openHomePage(): Boolean {
-        val settings = homePageSettings
-        if (settings.homeUrl.isEmpty() && !settings.openHomeInCurrentTab) return openNormalHome()
         leaveSiteCapsule()
-        submitAddress(settings.homeUrl)
+        submitAddress(GOAT_SEARCH_HOME_URL)
         return true
     }
 
     internal fun shouldFocusAddressOnNewTab(url: String = selectedTab.url): Boolean =
         isNewTabAddressFocusEnabled && url == BLANK_URL
 
-    /** User-requested empty tabs only; links, popups and engine bootstrap keep createTab. */
+    /** User-created regular tabs open GOAT Search directly; private tabs stay blank. */
     fun createUserTab(isIncognito: Boolean = selectedTab.isIncognito): String = createTab(
-        initialUrl = HomePageRules.newTabUrl(homePageSettings, isIncognito),
+        initialUrl = if (isIncognito) BLANK_URL else GOAT_SEARCH_HOME_URL,
         isIncognito = isIncognito,
     )
 
     fun openNormalHome(): Boolean {
         leaveSiteCapsule()
-        StartupHomeRules.reusableBlankTabId(activeTabs)?.let { tabId ->
-            pendingBootstrapRecoveryTabIds.remove(tabId)
-            if (selectedTabId != tabId) selectTab(tabId)
-            return true
-        }
-        val previousTabId = selectedTabId
-        return createTab(BLANK_URL, isIncognito = false) != previousTabId
+        submitAddress(GOAT_SEARCH_HOME_URL)
+        return true
     }
 
     fun upsertSiteCapsule(
