@@ -15253,17 +15253,17 @@ class BrowserController(
             inlineMediaPlayerSeekBackwardSeconds = inlineMediaPlayerSeekSettings.backwardSeconds,
             inlineMediaPlayerSeekForwardSeconds = inlineMediaPlayerSeekSettings.forwardSeconds,
             inlineMediaPlayerActionLabel =
-                activity.getString(R.string.action_open_candy_player),
+                activity.getString(R.string.action_open_goat_player),
             inlineMediaPlayerPlayLabel =
-                activity.getString(R.string.action_candy_player_play),
+                activity.getString(R.string.action_goat_player_play),
             inlineMediaPlayerPauseLabel =
-                activity.getString(R.string.action_candy_player_pause),
+                activity.getString(R.string.action_goat_player_pause),
             inlineMediaPlayerSeekBackwardLabel =
-                activity.getString(R.string.action_candy_player_seek_backward, "{seconds}"),
+                activity.getString(R.string.action_goat_player_seek_backward, "{seconds}"),
             inlineMediaPlayerSeekForwardLabel =
-                activity.getString(R.string.action_candy_player_seek_forward, "{seconds}"),
+                activity.getString(R.string.action_goat_player_seek_forward, "{seconds}"),
             inlineMediaPlayerSeekLabel =
-                activity.getString(R.string.action_candy_player_seek),
+                activity.getString(R.string.action_goat_player_seek),
             inlineMediaPlayerEnterFullscreenLabel =
                 activity.getString(R.string.cd_expand_fullscreen_video),
             inlineMediaPlayerExitFullscreenLabel =
@@ -15273,11 +15273,11 @@ class BrowserController(
             inlineMediaPlayerCloseLabel =
                 activity.getString(R.string.cd_close_fullscreen_video),
             inlineMediaPlayerShowControlsLabel =
-                activity.getString(R.string.action_candy_player_show_controls),
+                activity.getString(R.string.action_goat_player_show_controls),
             inlineMediaPlayerHideControlsLabel =
-                activity.getString(R.string.action_candy_player_hide_controls),
+                activity.getString(R.string.action_goat_player_hide_controls),
             inlineMediaPlayerCaptionsLabel =
-                activity.getString(R.string.action_candy_player_captions),
+                activity.getString(R.string.action_goat_player_captions),
             inlineMediaPlayerCaptionsOffLabel =
                 activity.getString(R.string.privacy_policy_off),
             cssSafeAreaTopInsetPx = cssSafeAreaTopInsetPx,
