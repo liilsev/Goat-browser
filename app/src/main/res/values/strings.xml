@@ -203,6 +203,7 @@
     <string name="action_summarize_with_assistant">Summarize with Assistant</string>
     <string name="assistant_summary_prompt">Summarize the following website in English.</string>
     <string name="action_share">Share</string>
+    <string name="action_send_to_reelrelay">Send to ReelRelay</string>
     <string name="action_print">Print</string>
     <string name="default_browser_current">Default browser ✓</string>
     <string name="action_set_default_browser">Set as default browser</string>
