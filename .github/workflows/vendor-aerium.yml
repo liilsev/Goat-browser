@@ -27,6 +27,8 @@ jobs:
         run: |
           set -euo pipefail
           UPSTREAM_COMMIT="369d675bbd23f268c7596cdd00807b0d4785439b"
+          # Remove the old Git submodule gitlink from the index before adding real files.
+          git rm -f engine/aerium-core || true
           rm -rf engine/aerium-core
           mkdir -p engine/aerium-core
           git clone --filter=blob:none https://github.com/aerium-browser/aerium-browser-core.git /tmp/aerium-core
@@ -54,6 +56,7 @@ jobs:
           EOF
 
           git add -A
+          git add -f engine/aerium-core
           if git diff --cached --quiet; then
             echo "No vendor changes detected."
             exit 0
