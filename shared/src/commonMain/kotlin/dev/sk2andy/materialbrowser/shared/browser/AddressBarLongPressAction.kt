@@ -25,6 +25,7 @@ enum class AddressBarLongPressAction(
     ToggleDesktopView("toggle_desktop_view", AddressBarLongPressActionSection.Page),
     CopyUrl("copy_url", AddressBarLongPressActionSection.Page),
     ShareUrl("share_url", AddressBarLongPressActionSection.Page),
+    SendToReelRelay("send_to_reelrelay", AddressBarLongPressActionSection.Page),
     Print("print", AddressBarLongPressActionSection.Page),
     SendToAssistant("send_to_assistant", AddressBarLongPressActionSection.Page),
 
@@ -81,6 +82,7 @@ object AddressBarLongPressActionRules {
         AddressBarLongPressAction.TranslatePage,
         AddressBarLongPressAction.CopyUrl,
         AddressBarLongPressAction.ShareUrl,
+        AddressBarLongPressAction.SendToReelRelay,
         AddressBarLongPressAction.Print,
         AddressBarLongPressAction.SendToAssistant,
         -> context.hasHttpPage
