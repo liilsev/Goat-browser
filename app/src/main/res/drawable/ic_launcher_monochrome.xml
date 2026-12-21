@@ -1,1 +1,1 @@
-<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="2dp"><drawable android:drawable="@drawable/goat_logo_monochrome" /></inset>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/goat_logo_monochrome" android:inset="2dp" />
