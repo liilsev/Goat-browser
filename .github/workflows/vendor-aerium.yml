@@ -3,9 +3,7 @@ name: Vendor Aerium Core
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/vendor-aerium.yml"
-
+  
 permissions:
   contents: write
 
