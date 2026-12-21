@@ -1,23 +1,26 @@
-name: Edge-to-edge regression
+name: GOAT Browser Android build
 
 on:
+  # Build the PR branch whenever its head is updated.
   pull_request:
+    types: [opened, synchronize, reopened]
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: edge-to-edge-${{ github.ref }}
+  group: goat-browser-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  browser-engines:
-    name: GeckoView and System WebView safe-area contracts
+  android:
+    name: Build GOAT Browser debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
 
     steps:
       - name: Check out source
@@ -39,6 +42,14 @@ jobs:
         shell: bash
         run: sdkmanager "platforms;android-37.2"
 
-      - name: Build full debug app
+      - name: Build full debug APK
         shell: bash
         run: ./gradlew --no-daemon :app:assembleFullDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.2
+        with:
+          name: goat-browser-full-debug-apk
+          path: app/build/outputs/apk/full/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

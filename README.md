@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/ic_launcher_foreground_art.png" width="120" alt="Candy Browser logo">
+  <img src="app/src/main/res/drawable-nodpi/ic_launcher_foreground_art.png" width="120" alt="GOAT Browser logo">
 </p>
 
-<h1 align="center">Candy Browser</h1>
+<h1 align="center">GOAT Browser</h1>
 
 <p align="center">
   <strong>Firefox extensions on Android, powered by GeckoView.</strong><br>
@@ -32,38 +32,38 @@
 
 > [!NOTE]
 > **Next release: stability fixes.** I'm focusing on finding and fixing as many bugs as possible
-> and testing the changes over an extended period to make Candy Browser more reliable.
+> and testing the changes over an extended period to make GOAT Browser more reliable.
 
 ## 🎉 Firefox extensions on Android
 
-Candy uses GeckoView by default and supports Mozilla-signed Firefox extensions directly inside the
+GOAT uses GeckoView by default and supports Mozilla-signed Firefox extensions directly inside the
 Android app. A fresh Gecko profile comes with **uBlock Origin** and
 **I still don't care about cookies**, while additional compatible extensions can be installed and
-managed from Candy's browser settings.
+managed from GOAT's browser settings.
 
 Extension actions, popups, options, permissions, updates, and enable/disable controls stay inside
-Candy's browser chrome. See [Platform engines](docs/browsing/platform-engines.md#android-gecko-and-extension-invariants)
+GOAT's browser chrome. See [Platform engines](docs/browsing/platform-engines.md#android-gecko-and-extension-invariants)
 for the supported GeckoView integration and current compatibility boundaries.
 
 <p align="center">
-  <img src="docs/screenshots/candy-home.png" width="30%" alt="Candy Browser start page">
+  <img src="docs/screenshots/candy-home.png" width="30%" alt="GOAT Browser start page">
   &nbsp;
-  <img src="docs/screenshots/candy-tabs.png" width="30%" alt="Candy Browser cover-flow tab overview">
+  <img src="docs/screenshots/candy-tabs.png" width="30%" alt="GOAT Browser cover-flow tab overview">
   &nbsp;
-  <img src="docs/screenshots/candy-privacy.png" width="30%" alt="Candy Browser Privacy X-Ray">
+  <img src="docs/screenshots/candy-privacy.png" width="30%" alt="GOAT Browser Privacy X-Ray">
 </p>
 
 ## Cross-device sync
 
-**Candy Sync turns every connected Android, Chromium, or Firefox device into a writable profile.**
+**GOAT Sync turns every connected Android, Chromium, or Firefox device into a writable profile.**
 Open a desktop profile on your phone to inspect its live tab list, open new tabs, navigate, pin,
 reorder, or close them. The same small tab changes flow back to every connected client instead of
 re-uploading the complete browser state.
 
 <p align="center">
-  <img src="docs/screenshots/candy-sync-device-profile.png" width="32%" alt="A synced desktop device selected as a writable profile in Candy Browser">
+  <img src="docs/screenshots/candy-sync-device-profile.png" width="32%" alt="A synced desktop device selected as a writable profile in GOAT Browser">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/candy-sync-setup.png" width="50%" alt="Candy Sync device binding, profile icon, accent color, and E2EE warning on Android">
+  <img src="docs/screenshots/candy-sync-setup.png" width="50%" alt="GOAT Sync device binding, profile icon, accent color, and E2EE warning on Android">
 </p>
 
 Changes are encrypted locally and written to a durable outbox. REST commits provide ordered,
@@ -78,7 +78,7 @@ encrypts and authenticates tab data. Every device also creates its own P-256 pri
 The passphrase, workspace key, private keys, URLs, titles, device names, and icons never reach the
 server in plaintext—the server stores ciphertext plus the routing metadata required for sync.
 
-### Start Candy Sync
+### Start GOAT Sync
 
 ```sh
 cd sync/server
@@ -92,28 +92,28 @@ docker compose up -d
 The public `sk2andy/candy-sync:latest` image supports Linux AMD64 and ARM64. Contributors can still
 build the server locally with `docker compose up --build -d`.
 
-Install Candy Sync from the [Chrome Web Store](https://chromewebstore.google.com/detail/candy-sync/mbmmijoehjmjdehhbikpflhahamohbge)
+Install GOAT Sync from the [Chrome Web Store](https://chromewebstore.google.com/detail/candy-sync/mbmmijoehjmjdehhbikpflhahamohbge)
 or [Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/candy-sync/), open its
 browser-managed Options Page, and enter the endpoint, credentials, and E2EE passphrase.
 For local development, build and load the WebExtension from `sync/extension/` using the
-[Candy Sync extension guide](docs/sync/extension.md). In Candy Browser, open
+[GOAT Sync extension guide](docs/sync/extension.md). In GOAT Browser, open
 **Settings → Synchronization** and join with the same endpoint, credentials, and passphrase.
 
-See the [Candy Sync guide](docs/sync/README.md) for server deployment, local TLS, Chromium/Firefox
+See the [GOAT Sync guide](docs/sync/README.md) for server deployment, local TLS, Chromium/Firefox
 loading, Android setup, backups, protocol details, and the full security model.
 
-### Candy Sync roadmap
+### GOAT Sync roadmap
 
 - [ ] Add multi-user support
 - [x] Publish the extension to the Chrome Web Store and Mozilla Add-ons
 - [x] Publish a prebuilt server image to Docker Hub
 - [ ] Offer a hosted solution for people who do not want to self-host
 
-## See Candy in motion
+## See GOAT in motion
 
 <p align="center">
   <a href="docs/promo/video/candy-browser-showcase-16x9.mp4">
-    <img src="docs/promo/video/candy-browser-showcase-16x9-poster.jpg" width="90%" alt="Candy Browser showcase with two Android web engines and Firefox extensions">
+    <img src="docs/promo/video/candy-browser-showcase-16x9-poster.jpg" width="90%" alt="GOAT Browser showcase with two Android web engines and Firefox extensions">
   </a>
 </p>
 
@@ -124,10 +124,10 @@ loading, Android setup, backups, protocol details, and the full security model.
 After its gesture-first opener, the showcase moves straight to the Android engine choice and Firefox
 extensions. It then combines self-hosted Android/Chromium/Firefox tab sync with E2EE, live API 36 emulator
 footage, current Topping scripts, and repository screenshots to show Link Peek, Spoilerfree Sports,
-Hacker News Comfort, Privacy X-Ray, Reader Studio, Candy Trails, and profiles. Its original soundtrack,
+Hacker News Comfort, Privacy X-Ray, Reader Studio, GOAT Trails, and profiles. Its original soundtrack,
 kinetic typography, and camera motion are generated entirely from repository-owned sources.
 
-## Why Candy?
+## Why GOAT?
 
 - **Made for gestures.** Switch tabs from the address bar on phones, use a scrollable tab strip on
   wider screens, swipe into the visual overview, and dismiss cards with spring motion and haptic
@@ -137,13 +137,13 @@ kinetic typography, and camera motion are generated entirely from repository-own
   tab lists as writable device profiles while the server never sees their contents in plaintext.
 - **Pick the engine that fits.** Use GeckoView for Mozilla-signed Firefox extensions such as uBlock
   Origin, or Android System WebView for Android's system-managed runtime while keeping Toppings and
-  Candy protection.
+  GOAT protection.
 - **Feels at home on Android.** Dynamic color, edge-to-edge content, Predictive Back, Autofill,
   passkeys, downloads, sharing, printing, and default-browser integration.
 
 ## Architecture
 
-Candy keeps browser behavior and production UI in shared Kotlin. The address bar, gestures, menus,
+GOAT keeps browser behavior and production UI in shared Kotlin. The address bar, gestures, menus,
 tab switcher, Hero/Grid/List previews, settings structure, and their motion rules are not rebuilt for
 each platform. Small platform adapters connect that shared product layer to the native browser engine,
 image types, resources, haptics, and visual effects.
@@ -166,10 +166,10 @@ flowchart TD
 ```
 
 Android defaults to GeckoView and can switch the whole app to Android System WebView from Browser
-settings. Candy checkpoints tab URLs and restarts into a fresh process, keeping tabs, bookmarks,
+settings. GOAT checkpoints tab URLs and restarts into a fresh process, keeping tabs, bookmarks,
 history, profiles, and settings shared while cookies, logins, native back-forward lists, and other
 engine-owned session state stay separate. Firefox extensions remain available only in GeckoView;
-System WebView keeps Toppings and Candy protection. iOS uses WKWebView behind
+System WebView keeps Toppings and GOAT protection. iOS uses WKWebView behind
 the same shared Kotlin contracts and Compose browser chrome, with native Liquid Glass supplied through
 an iOS effect adapter.
 
@@ -185,12 +185,12 @@ More menu stay in place. Horizontal swipes scroll the strip; the upward overview
 The visual tab overview also adapts its previews and grid to larger screens.
 
 <p align="center">
-  <img src="docs/screenshots/candy-tablet-tabs.png" width="90%" alt="Candy Browser floating tab strip with website favicons on a landscape Android tablet"><br>
+  <img src="docs/screenshots/candy-tablet-tabs.png" width="90%" alt="GOAT Browser floating tab strip with website favicons on a landscape Android tablet"><br>
   <em>Tablet browsing with floating, scrollable tabs and website favicons.</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/candy-foldable-tabs.png" width="90%" alt="Candy Browser floating tab strip on an unfolded Android foldable in landscape"><br>
+  <img src="docs/screenshots/candy-foldable-tabs.png" width="90%" alt="GOAT Browser floating tab strip on an unfolded Android foldable in landscape"><br>
   <em>Unfolded foldable layout with the same tab strip and fixed browser actions.</em>
 </p>
 
@@ -205,60 +205,60 @@ The visual tab overview also adapts its previews and grid to larger screens.
 - Google, DuckDuckGo, Bing, Brave, Ecosia, Startpage, Qwant, Kagi, Perplexity, ChatGPT, and configurable SearXNG search
 - Optional Google AI Mode routing through a toggleable address-bar logo, enabled from search settings
 - Address commands with `>` for tab, profile, cache, cookie, and navigation actions
-- **Candy Recall:** optional, profile-scoped local full-text search across visited pages from the
+- **GOAT Recall:** optional, profile-scoped local full-text search across visited pages from the
   normal address input, History, or `>recall`, with no private-tab or cloud indexing
 - Background tabs, sharing, printing, external apps, assistant summaries, and built-in or external
   download managers
-- **Candy Constellations:** an optional semantic map of visited pages for each local profile.
+- **GOAT Constellations:** an optional semantic map of visited pages for each local profile.
   Download the multilingual model once, then explore topic connections with local embeddings,
   pan/zoom and related-page details. Private pages are excluded. See the
   [Constellations guide](docs/browsing/constellations.md).
 - **Link Peek:** long-press a link to inspect it in a live, disposable preview without creating a
   tab or history entry, then send it to a background tab through the pulsing plus target
-- **External Link Preview:** optionally open links from other apps in a temporary Candy preview
+- **External Link Preview:** optionally open links from other apps in a temporary GOAT preview
   instead of creating a tab immediately. A compact bottom pill keeps the current host visible,
-  combines the outlined **Open in Candy** action with its profile picker, and offers share, copy,
+  combines the outlined **Open in GOAT** action with its profile picker, and offers share, copy,
   find-in-page, and desktop-site actions before the page is promoted to a real tab. Temporary app
-  switches keep the preview; explicitly opening Candy from its app icon, widget, or launcher
+  switches keep the preview; explicitly opening GOAT from its app icon, widget, or launcher
   shortcut discards it.
 
 <p align="center">
-  <img src="docs/screenshots/candy-link-peek.png" width="32%" alt="Candy Browser Link Peek live preview">
+  <img src="docs/screenshots/candy-link-peek.png" width="32%" alt="GOAT Browser Link Peek live preview">
   &nbsp;
-  <img src="docs/screenshots/candy-commands.png" width="32%" alt="Candy Browser profile commands in the address bar">
+  <img src="docs/screenshots/candy-commands.png" width="32%" alt="GOAT Browser profile commands in the address bar">
 </p>
 
 ### Appearance and browser chrome
 
-- System, light, dark, and AMOLED appearances with Material You, Candy, or neutral color palettes
+- System, light, dark, and AMOLED appearances with Material You, GOAT, or neutral color palettes
 - Clear or frosted browser surfaces plus angular, rounded, or extra-rounded shapes
 - Independent transparency controls for general browser chrome and the address bar, with adjustable
   live background blur where the selected Android engine and version support it
 
 <p align="center">
-  <img src="docs/screenshots/candy-frosted-address-bar.png" width="42%" alt="Candy Browser frosted transparent address bar over a loaded page">
+  <img src="docs/screenshots/candy-frosted-address-bar.png" width="42%" alt="GOAT Browser frosted transparent address bar over a loaded page">
 </p>
 
 ### Tabs, profiles, and journeys
 
 - Persistent tabs with saved page previews, favicons, pinning, reordering, and automatic cleanup
 - Coverflow, compact grid, and preview-free list layouts
-- **Candy Stacks:** group compatible tabs by name and color, choose the stack preview,
+- **GOAT Stacks:** group compatible tabs by name and color, choose the stack preview,
   collapse from the card marker in Coverflow or Grid, and choose Coverflow, Grid, or List for the
   folder-style member view
 - Tab snoozing with scheduled returns, notifications, and a dedicated snoozed-tab manager
 - Per-profile browser-engine storage isolation with private sessions kept in memory
 - Optional profile controls for a simpler single-profile setup
 - Private tabs that keep their session and journey data in memory only
-- **Candy Trails:** persistent branching navigation graphs with pan, zoom, direct navigation,
+- **GOAT Trails:** persistent branching navigation graphs with pan, zoom, direct navigation,
   and forkable paths
 - **Site Capsules:** profile-bound home-screen shortcuts with configurable navigation boundaries
   and minimal browser chrome
 
 <p align="center">
-  <img src="docs/screenshots/candy-profile-creation.png" width="32%" alt="Creating an isolated Candy Browser profile">
+  <img src="docs/screenshots/candy-profile-creation.png" width="32%" alt="Creating an isolated GOAT Browser profile">
   &nbsp;
-  <img src="docs/screenshots/candy-trail.png" width="32%" alt="Candy Trail with a branching navigation journey">
+  <img src="docs/screenshots/candy-trail.png" width="32%" alt="GOAT Trail with a branching navigation journey">
 </p>
 
 <p align="center">
@@ -275,16 +275,16 @@ The visual tab overview also adapts its previews and grid to larger screens.
   offline saves, and text-to-speech
 - Find in page with live match counts and previous/next navigation that stays visible above the
   keyboard
-- **Toppings:** Candy's lightweight, transparent alternative to traditional browser extensions.
+- **Toppings:** GOAT's lightweight, transparent alternative to traditional browser extensions.
   Discover, install, update, toggle, import, and edit bounded userscripts that customize matching
   regular tabs without privileged browser or `GM_*` APIs. The reviewed catalog lives in
   [`candy-browser-toppings`](https://github.com/sk2andy/candy-browser-toppings), so new Toppings do
-  not require a Candy Browser release
+  not require a GOAT Browser release
 - Per-domain mute controls for silencing noisy sites
 - Optional full immersive mode and a setting that prevents video autoplay
 
 <p align="center">
-  <img src="docs/screenshots/candy-reader.png" width="32%" alt="Candy Browser Reader Studio">
+  <img src="docs/screenshots/candy-reader.png" width="32%" alt="GOAT Browser Reader Studio">
 </p>
 
 ### Firefox extension support
@@ -293,19 +293,19 @@ The visual tab overview also adapts its previews and grid to larger screens.
   default from pinned, unmodified Mozilla-signed XPIs bundled for offline installation. Their
   corresponding GPL-3.0-only sources are pinned to immutable upstream Git commits.
 - Existing installs are matched by Firefox extension ID and left unchanged. Disabling a default is
-  respected; uninstalling it records a durable removal marker, so Candy does not restore it later.
+  respected; uninstalling it records a durable removal marker, so GOAT does not restore it later.
   Default extensions are never enabled for private tabs without the user's explicit opt-in.
-- Android can install Mozilla-signed Firefox extensions directly from an HTTPS XPI URL. Candy uses
+- Android can install Mozilla-signed Firefox extensions directly from an HTTPS XPI URL. GOAT uses
   GeckoView for signature validation, permission approval, installation, updates, enable/disable,
   uninstall, and explicit private-browsing access.
-- Failed installs retain GeckoView's reason: Candy distinguishes download, package integrity,
+- Failed installs retain GeckoView's reason: GOAT distinguishes download, package integrity,
   storage, signature, identity, compatibility, platform support, Mozilla blocklist, enterprise-only,
   cancellation, and restart-required failures instead of showing one generic error.
-- Supported extension UI stays inside Candy's shared browser chrome: browser/page actions, popups,
+- Supported extension UI stays inside GOAT's shared browser chrome: browser/page actions, popups,
   and options pages do not introduce a second address bar, menu system, or tab switcher.
-- Candy supports the public WebExtension APIs exposed by the pinned GeckoView 155 runtime. This is
+- GOAT supports the public WebExtension APIs exposed by the pinned GeckoView 155 runtime. This is
   not a guarantee that every Firefox Desktop extension is compatible. Desktop-only APIs and fields
-  GeckoView rejects before Candy can handle them cannot be emulated reliably. For example,
+  GeckoView rejects before GOAT can handle them cannot be emulated reliably. For example,
   `tabs.update({ muted: ... })` and `tabs.update({ pinned: ... })` are rejected by GeckoView 155's
   extension schema.
 - See the tested [Firefox WebExtension capability matrix](docs/browsing/platform-engines.md#firefox-webextension-capability-matrix-geckoview-155)
@@ -320,7 +320,7 @@ only with `python3 scripts/generate_gecko_default_extensions.py refresh`.
 ### Media, fullscreen, and picture-in-picture
 
 - Native fullscreen support for HTML5 and YouTube video, including rotation-aware Android system UI
-- Automatic Android picture-in-picture when leaving Candy with an active regular-tab video
+- Automatic Android picture-in-picture when leaving GOAT with an active regular-tab video
 - Website picture-in-picture buttons for eligible top-level and fullscreen-capable embedded HTML5 video
 - Google Cast playback for compatible direct HTML5 MP4, WebM, HLS and DASH video in regular tabs
 - Seamless PiP entry and return without pausing or recreating the decoder surface, even when a site
@@ -341,9 +341,9 @@ only with `python3 scripts/generate_gecko_default_extensions.py refresh`.
 
 ## Download
 
-Candy Browser requires Android 12 (API 31) or newer.
+GOAT Browser requires Android 12 (API 31) or newer.
 
-[Download Candy Browser](https://github.com/sk2andy/candy-browser/releases)
+[Download GOAT Browser](https://github.com/sk2andy/candy-browser/releases)
 
 Standard, System WebView, and User CA production builds check GitHub for updates at startup and
 offer a signed APK for download. Stable installs receive stable releases; Nightly installs receive
@@ -353,15 +353,15 @@ signing key, so either can update an existing standard install. The FOSS build d
 in both channels; use F-Droid for stable FOSS or Obtainium for the GitHub APKs. Android still requires
 you to open a downloaded file and approve installation.
 
-### Candy Sync extensions
+### GOAT Sync extensions
 
 Install the desktop companion for self-hosted, end-to-end encrypted tab synchronization:
 
-<a href="https://chromewebstore.google.com/detail/candy-sync/mbmmijoehjmjdehhbikpflhahamohbge"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="48" alt="Get Candy Sync in the Chrome Web Store"></a>
+<a href="https://chromewebstore.google.com/detail/candy-sync/mbmmijoehjmjdehhbikpflhahamohbge"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="48" alt="Get GOAT Sync in the Chrome Web Store"></a>
 
-<a href="https://addons.mozilla.org/en-US/firefox/addon/candy-sync/"><img src="https://extensionworkshop.com/assets/img/documentation/publish/get-the-addon-178x60px.dad84b42.png" height="48" alt="Get Candy Sync on Firefox Add-ons"></a>
+<a href="https://addons.mozilla.org/en-US/firefox/addon/candy-sync/"><img src="https://extensionworkshop.com/assets/img/documentation/publish/get-the-addon-178x60px.dad84b42.png" height="48" alt="Get GOAT Sync on Firefox Add-ons"></a>
 
-Both clients require your own Candy Sync server; see [Start Candy Sync](#start-candy-sync) for setup.
+Both clients require your own GOAT Sync server; see [Start GOAT Sync](#start-candy-sync) for setup.
 For local development, [build and load the extension](docs/sync/extension.md).
 
 ### Nightly builds
@@ -371,14 +371,14 @@ Nightly builds publish to [GitHub Releases](https://github.com/sk2andy/candy-bro
 successfully published Nightly. GitHub may start scheduled jobs later than the requested time.
 Each build is a signed, optimized prerelease with an immutable
 `v<base-version>-nightly.<UTC YYYYMMDDHHmm>` tag. The standard Nightly also updates the existing
-Candy app through the closed Google Play test.
+GOAT app through the closed Google Play test.
 
 | Variant | Stable application ID | Nightly application ID | Nightly launcher name |
 | --- | --- | --- | --- |
-| Standard | `dev.sk2andy.materialbrowser` | `dev.sk2andy.materialbrowser.nightly` | Candy Browser Nightly |
-| FOSS | `dev.sk2andy.materialbrowser.foss` | `dev.sk2andy.materialbrowser.foss.nightly` | Candy FOSS Nightly |
-| System WebView | `dev.sk2andy.materialbrowser.systemwebview` | `dev.sk2andy.materialbrowser.systemwebview.nightly` | Candy System WebView Nightly |
-| User CA | `dev.sk2andy.materialbrowser.ca` | `dev.sk2andy.materialbrowser.ca.nightly` | Candy CA Nightly |
+| Standard | `dev.sk2andy.materialbrowser` | `dev.sk2andy.materialbrowser.nightly` | GOAT Browser Nightly |
+| FOSS | `dev.sk2andy.materialbrowser.foss` | `dev.sk2andy.materialbrowser.foss.nightly` | GOAT FOSS Nightly |
+| System WebView | `dev.sk2andy.materialbrowser.systemwebview` | `dev.sk2andy.materialbrowser.systemwebview.nightly` | GOAT System WebView Nightly |
+| User CA | `dev.sk2andy.materialbrowser.ca` | `dev.sk2andy.materialbrowser.ca.nightly` | GOAT CA Nightly |
 
 Stable and Nightly can stay installed side by side. Their profiles, settings, and caches remain
 independent. Installing Nightly starts with fresh app data; it does not replace or migrate a stable
@@ -388,9 +388,9 @@ install. Nightly update prompts keep the installed variant and prefer ARM64 for 
 
 Choose both the variant and release channel below. Each setup link fixes the APK filter, package
 ID, release-title filter, prerelease setting, and date sorting. Stable links exclude prereleases;
-Nightly links include prereleases and select only Candy Browser Nightly releases.
+Nightly links include prereleases and select only GOAT Browser Nightly releases.
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%7B%22id%22%3A%22dev.sk2andy.materialbrowser%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsk2andy%2Fcandy-browser%22%2C%22author%22%3A%22sk2andy%22%2C%22name%22%3A%22Candy%20Browser%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ECandy%20Browser%20v%5B0-9%5D%2B%28%3F%3A%5C%5C%5C%5C.%5B0-9%5D%2B%29%7B1%2C2%7D%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECandyBrowser-v%5B0-9%5D%2B%28%3F%3A%5C%5C%5C%5C.%5B0-9%5D%2B%29%7B1%2C2%7D-release%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Get Stable Candy Browser on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%7B%22id%22%3A%22dev.sk2andy.materialbrowser%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsk2andy%2Fcandy-browser%22%2C%22author%22%3A%22sk2andy%22%2C%22name%22%3A%22Candy%20Browser%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ECandy%20Browser%20v%5B0-9%5D%2B%28%3F%3A%5C%5C%5C%5C.%5B0-9%5D%2B%29%7B1%2C2%7D%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECandyBrowser-v%5B0-9%5D%2B%28%3F%3A%5C%5C%5C%5C.%5B0-9%5D%2B%29%7B1%2C2%7D-release%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Get Stable GOAT Browser on Obtainium"></a>
 
 | Variant | Stable | Nightly |
 | --- | --- | --- |
@@ -403,7 +403,7 @@ Nightly links include prereleases and select only Candy Browser Nightly releases
 Standard universal and ARM64 are alternative APKs for the same app; choose ARM64 on compatible
 devices. Keep the supplied filters when editing Obtainium settings so updates stay on the chosen
 variant and channel. Stable FOSS can fall back to an older release when the newest stable release has no FOSS APK.
-FOSS Nightly updates use Obtainium because Candy's FOSS updater stays disabled.
+FOSS Nightly updates use Obtainium because GOAT's FOSS updater stays disabled.
 Stable FOSS accepts both the ordinary GitHub FOSS APK and the reproducible F-Droid reference APK;
 both share the stable FOSS package, version, and signing key. Nightly FOSS selects only its Nightly
 APK.
@@ -414,16 +414,16 @@ APK.
 > repository. This section documents the earlier MPL-licensed distribution.
 > See [licensing](LICENSING.md).
 
-Candy includes a separately installable `foss` distribution flavor for the official F-Droid
+GOAT includes a separately installable `foss` distribution flavor for the official F-Droid
 repository. It uses the application ID `dev.sk2andy.materialbrowser.foss`, removes Google Play
-services, Google Cast, Google Code Scanner, and Candy's GitHub update checker, and keeps its profiles,
+services, Google Cast, Google Code Scanner, and GOAT's GitHub update checker, and keeps its profiles,
 settings, and caches isolated from the other channels. Remote search suggestions default to off.
-F-Droid builds this variant from tagged public source and verifies it against Candy's upstream-signed
+F-Droid builds this variant from tagged public source and verifies it against GOAT's upstream-signed
 FOSS APK.
 
 The isolated F-Droid listing starts with `0.37`; older FOSS APKs used the universal application ID
 and cannot become versions of the new package. Submission files and maintainer steps live in
-[`distribution/fdroid`](distribution/fdroid/README.md). Candy publishes a signed FOSS reference APK
+[`distribution/fdroid`](distribution/fdroid/README.md). GOAT publishes a signed FOSS reference APK
 so F-Droid can verify its source build and preserve update compatibility with the upstream signing
 key.
 
@@ -452,10 +452,10 @@ an installed package to a different application ID, so the isolated FOSS and CA 
 fresh app data. The new CA asset name is `-ca-release.apk`; legacy CA installs therefore do not get
 offered an incompatible package as an in-place update.
 
-**Security warning:** a trusted user CA can inspect and modify all HTTPS traffic made by Candy,
+**Security warning:** a trusted user CA can inspect and modify all HTTPS traffic made by GOAT,
 including normal and private tabs, suggestions, filter subscriptions, and update metadata. Only
 install the User CA APK when you trust every CA in Android's user credential store and the software
-that controls its private key. APK signature verification still protects Candy updates from APKs
+that controls its private key. APK signature verification still protects GOAT updates from APKs
 signed by another key.
 
 Advanced users who intentionally need this channel can choose the **User CA** Stable or Nightly
@@ -491,7 +491,7 @@ python3 scripts/test_network_security_apks.py
 ```
 
 Debug APK: `app/build/outputs/apk/full/debug/app-full-debug.apk`. It installs as
-`dev.sk2andy.materialbrowser.linkpeek`, uses the label `Candy Link Peek`, and has a badged launcher
+`dev.sk2andy.materialbrowser.linkpeek`, uses the label `GOAT Link Peek`, and has a badged launcher
 icon, so it can stay installed beside the release app.
 
 ### Signed release builds
@@ -533,24 +533,24 @@ export CANDY_RELEASE_KEY_PASSWORD='replace-me'
 Signed local APK: `app/build/outputs/apk/full/localRelease/app-full-localRelease.apk`
 
 `localRelease` installs beside the GitHub build as `dev.sk2andy.materialbrowser.local` and uses a
-separate launcher icon and the label `Candy Browser Local`. GitHub update prompts are disabled for
+separate launcher icon and the label `GOAT Browser Local`. GitHub update prompts are disabled for
 this side-by-side build because production APKs cannot update its package. The GitHub release
 workflow uses `assembleFullRelease`, `assembleFossRelease`, `assembleSystemwebviewRelease`, and
 `assembleFullUserCaRelease`; those outputs use the standard, `.foss`, `.systemwebview`, and `.ca`
 application IDs and matching launcher identities. A
 separate workflow signs and publishes the FOSS output from explicitly allowlisted release tags.
 
-For current edge-to-edge experiments, use the separate **Candy Edge** package consistently:
+For current edge-to-edge experiments, use the separate **GOAT Edge** package consistently:
 
 ```bash
 ./gradlew lintFullLocalRelease assembleFullLocalRelease \
   -Pcandy.localReleaseApplicationIdSuffix=.edge \
-  '-Pcandy.localReleaseAppLabel=Candy Edge' \
+  '-Pcandy.localReleaseAppLabel=GOAT Edge' \
   -Pcandy.performanceDiagnostics=true
 ```
 
 This signed, minified APK installs as `dev.sk2andy.materialbrowser.edge`, without replacing standard
-Candy or sharing its app data. Its diagnostic authority is
+GOAT or sharing its app data. Its diagnostic authority is
 `content://dev.sk2andy.materialbrowser.edge.performance`; launch the component
 `dev.sk2andy.materialbrowser.edge/dev.sk2andy.materialbrowser.MainActivity`. Keep production release
 identities unchanged. Device commands must use the explicitly selected serial.
@@ -615,7 +615,7 @@ release, pass `-f publish_play=false`; the signed APK and release checks still r
 
 ### Google Play releases
 
-Candy's Google Play target audience is **18 years and older**, with **Restrict Minor Access** enabled
+GOAT's Google Play target audience is **18 years and older**, with **Restrict Minor Access** enabled
 under App content → Target audience and content. This is separate from the truthful IARC content
 rating. Changes must be submitted through Publishing overview and take effect after Google's review.
 GitHub and other outside-store downloads do not inherit Play's availability restrictions. The optional
@@ -624,9 +624,9 @@ See [Reader speech](docs/reader-studio/library-speech-and-ui.md#speech).
 
 #### Join the Nightly test
 
-1. Join [Candy Browser Testers](https://groups.google.com/g/candy-browser-testers).
+1. Join [GOAT Browser Testers](https://groups.google.com/g/candy-browser-testers).
 2. [Opt in on Google Play](https://play.google.com/apps/testing/dev.sk2andy.materialbrowser)
-   with the same Google account, then install or update Candy Browser.
+   with the same Google account, then install or update GOAT Browser.
 
 Play Nightlies use the standard package `dev.sk2andy.materialbrowser` and update the existing app.
 The separate `.nightly` packages remain available from GitHub for parallel installations.
@@ -646,16 +646,16 @@ or upload again. Never blindly re-upload a version already accepted by Play.
 #### Build and publish
 
 The Play build uses the standard application ID `dev.sk2andy.materialbrowser`, targets API 36,
-and disables Candy's GitHub update prompt. `bundleFullPlayRelease` produces one Android App Bundle
+and disables GOAT's GitHub update prompt. `bundleFullPlayRelease` produces one Android App Bundle
 containing ARM64, ARMv7, x86, and x86_64 libraries; Google Play generates and serves only the
 configuration APKs needed by each device.
 
-Candy's Google Play developer account ID is `6525963931496038407`. This ID identifies the account
+GOAT's Google Play developer account ID is `6525963931496038407`. This ID identifies the account
 but is not a publishing credential. The Android Publisher API authenticates a narrowly permissioned
 service account through GitHub's short-lived Workload Identity Federation credentials.
 
 For seamless updates between existing GitHub installations and Google Play, configure Play App
-Signing with the existing Candy release key as the **app signing key**. Do not let Play generate an
+Signing with the existing GOAT release key as the **app signing key**. Do not let Play generate an
 unrelated app signing key. Create a separate upload key for the GitHub workflow:
 
 ```bash
@@ -684,7 +684,7 @@ The `google-play` GitHub environment supplies four secrets and three variables:
 Restrict the WIF attribute condition to repository `sk2andy/candy-browser` and environment
 `google-play`. Allow either the reusable `job_workflow_ref` identity at `refs/heads/main` or the
 direct `workflow_ref` identity for `publish-google-play.yml` on `main` and release tags matching
-`v*`. Grant the service account access only to Candy in Play Console. Configure the `google-play`
+`v*`. Grant the service account access only to GOAT in Play Console. Configure the `google-play`
 GitHub environment to accept `main` and `v*` release tags. Automatic release publication must not
 require a reviewer. The workflow builds without Google or signing credentials; only the separate
 publish job can sign the AAB and request a short-lived Google credential. No service-account JSON
@@ -750,9 +750,9 @@ keystore and credentials securely: Android updates must always use the same sign
 
 ## Privacy and limitations
 
-Candy offers GeckoView and Android System WebView as selectable Android engines and uses WKWebView for
+GOAT offers GeckoView and Android System WebView as selectable Android engines and uses WKWebView for
 the iOS target. It does not bundle a Chromium fork or route traffic through a proxy or VPN. Shared
-Candy filtering policy stays local and crosses a platform-specific engine adapter.
+GOAT filtering policy stays local and crosses a platform-specific engine adapter.
 
 Engine APIs still define the visibility boundary. WebSockets, CNAME cloaking, some redirects, and
 content inside closed cross-origin or Shadow DOM contexts may get through. Firefox extensions can
@@ -765,14 +765,14 @@ Service-worker requests are filtered but excluded from per-tab telemetry when no
 is available.
 
 Google Cast is used only after explicit device selection for compatible regular-tab video. Media
-URLs and metadata are sent to the selected Cast device and remain memory-only in Candy. Google's
+URLs and metadata are sent to the selected Cast device and remain memory-only in GOAT. Google's
 Cast Sender SDK can send Cast-device interaction activity to Google's logging service; release Data
 Safety disclosures must account for the current SDK behavior.
 
 <details>
-<summary><strong>Candy Rules and filter-source details</strong></summary>
+<summary><strong>GOAT Rules and filter-source details</strong></summary>
 
-Candy Rules v1 supports exact host block/allow rules, positive site-to-host pairs, HOSTS entries,
+GOAT Rules v1 supports exact host block/allow rules, positive site-to-host pairs, HOSTS entries,
 and origin-scoped standard CSS selectors. It deliberately rejects JavaScript, regular expressions,
 redirects, response-header filters, scriptlets, and advanced cosmetic operators rather than
 approximating them.
@@ -810,7 +810,7 @@ transformations, and notices ship in `app/src/main/assets/`; maintenance entry p
 
 ## Licensing
 
-Candy Browser source code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+GOAT Browser source code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 See [licensing scope and migration](LICENSING.md) for third-party exceptions and previously granted rights.
 Third-party components and filter data retain their own licenses; bundled notices are available in
 `app/src/main/assets/third_party_notices.txt` and inside the app.

@@ -34,6 +34,22 @@ class AddressBarLongPressActionRulesTest {
     }
 
     @Test
+    fun `ReelRelay action is available only for HTTP pages`() {
+        assertTrue(
+            AddressBarLongPressActionRules.isAvailable(
+                AddressBarLongPressAction.SendToReelRelay,
+                availableContext,
+            ),
+        )
+        assertFalse(
+            AddressBarLongPressActionRules.isAvailable(
+                AddressBarLongPressAction.SendToReelRelay,
+                availableContext.copy(hasHttpPage = false),
+            ),
+        )
+    }
+
+    @Test
     fun `private page rejects persistent reader favorite capsule and snooze actions`() {
         val context = availableContext.copy(
             isPrivate = true,

@@ -103,8 +103,8 @@ abstract class GenerateSystemWebViewThirdPartyNotices : DefaultTask() {
         val generated = source
             .removeRange(startIndex, endIndex)
             .replace(
-                "This inventory reflects the full release runtime classpath for Candy Browser.",
-                "This inventory reflects the System WebView release runtime classpath for Candy Browser.",
+                "This inventory reflects the full release runtime classpath for GOAT Browser.",
+                "This inventory reflects the System WebView release runtime classpath for GOAT Browser.",
             )
         check("Gecko default extensions" !in generated && ".xpi" !in generated.lowercase()) {
             "System WebView notices still describe Gecko extension packages."
@@ -199,14 +199,14 @@ val releaseNotesImageFiles = providers.provider {
 }
 val debugApplicationIdSuffix =
     providers.gradleProperty("candy.debugApplicationIdSuffix").orElse(".linkpeek")
-val debugAppLabel = providers.gradleProperty("candy.debugAppLabel").orElse("Candy Link Peek")
+val debugAppLabel = providers.gradleProperty("candy.debugAppLabel").orElse("GOAT Link Peek")
 val localReleaseApplicationIdSuffix =
     providers.gradleProperty("candy.localReleaseApplicationIdSuffix")
         .orElse(".local")
         .map(::validatedApplicationIdSuffix)
 val localReleaseAppLabel =
     providers.gradleProperty("candy.localReleaseAppLabel")
-        .orElse("Candy Browser Local")
+        .orElse("GOAT Browser Local")
         .map(::validatedAppLabel)
 val releaseAbi = providers.gradleProperty("candy.releaseAbi").map { value ->
     require(value == "arm64-v8a") {
@@ -270,7 +270,7 @@ android {
         create("foss") {
             dimension = "distribution"
             applicationIdSuffix = ".foss"
-            manifestPlaceholders["appLabel"] = "Candy FOSS"
+            manifestPlaceholders["appLabel"] = "GOAT FOSS"
             buildConfigField("boolean", "FOSS_DISTRIBUTION", "true")
             proguardFile("proguard-foss-rules.pro")
         }
@@ -278,7 +278,7 @@ android {
         create("systemwebview") {
             dimension = "distribution"
             applicationIdSuffix = ".systemwebview"
-            manifestPlaceholders["appLabel"] = "Candy System WebView"
+            manifestPlaceholders["appLabel"] = "GOAT System WebView"
             manifestPlaceholders["performanceDiagnosticsEnabled"] = "false"
             buildConfigField("boolean", "SYSTEM_WEBVIEW_ONLY", "true")
         }
@@ -342,7 +342,7 @@ android {
         create("userCaDebug") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".ca.debug"
-            manifestPlaceholders["appLabel"] = "Candy CA Debug"
+            manifestPlaceholders["appLabel"] = "GOAT CA Debug"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -352,7 +352,7 @@ android {
         create("userCaRelease") {
             initWith(getByName("release"))
             applicationIdSuffix = ".ca"
-            manifestPlaceholders["appLabel"] = "Candy CA"
+            manifestPlaceholders["appLabel"] = "GOAT CA"
             manifestPlaceholders["networkSecurityConfig"] =
                 "@xml/network_security_config_user_ca"
             buildConfigField("boolean", "TRUST_USER_CERTIFICATES", "true")
@@ -369,7 +369,7 @@ android {
         create("userCaNightly") {
             initWith(getByName("userCaRelease"))
             applicationIdSuffix = ".ca.nightly"
-            manifestPlaceholders["appLabel"] = "Candy CA Nightly"
+            manifestPlaceholders["appLabel"] = "GOAT CA Nightly"
             buildConfigField("boolean", "NIGHTLY_BUILD", "true")
             matchingFallbacks += listOf("release")
         }
@@ -433,9 +433,9 @@ androidComponents {
     onVariants { variant ->
         if (variant.buildType == "nightly") {
             val appLabel = when (variant.productFlavors.toMap()["distribution"]) {
-                "full" -> "Candy Browser Nightly"
-                "foss" -> "Candy FOSS Nightly"
-                "systemwebview" -> "Candy System WebView Nightly"
+                "full" -> "GOAT Browser Nightly"
+                "foss" -> "GOAT FOSS Nightly"
+                "systemwebview" -> "GOAT System WebView Nightly"
                 else -> error("Unknown nightly distribution: ${variant.name}")
             }
             variant.manifestPlaceholders.put("appLabel", appLabel)

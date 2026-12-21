@@ -100,6 +100,7 @@ internal fun AddressBarLongPressAction.labelRes(): Int = when (this) {
     AddressBarLongPressAction.ToggleDesktopView -> R.string.action_desktop_view
     AddressBarLongPressAction.CopyUrl -> R.string.external_link_preview_copy_link
     AddressBarLongPressAction.ShareUrl -> R.string.action_share
+    AddressBarLongPressAction.SendToReelRelay -> R.string.action_send_to_reelrelay
     AddressBarLongPressAction.Print -> R.string.action_print
     AddressBarLongPressAction.SendToAssistant -> R.string.action_summarize_with_assistant
     AddressBarLongPressAction.ToggleFavorite -> R.string.action_favorite
