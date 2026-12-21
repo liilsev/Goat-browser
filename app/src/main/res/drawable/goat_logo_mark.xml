@@ -1,24 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="432"
-    android:viewportHeight="432">
-    <path android:fillColor="#00000000" android:strokeColor="#A855F7" android:strokeWidth="13"
-        android:strokeLineCap="round" android:pathData="M55,250 C65,126 166,48 278,76 C362,97 398,166 382,238"/>
-    <path android:fillColor="#00000000" android:strokeColor="#6D28D9" android:strokeWidth="7"
-        android:strokeLineCap="round" android:pathData="M75,285 C132,357 257,376 343,308"/>
-    <path android:fillColor="#C7CBD8" android:pathData="M150,126 C113,106 91,73 99,35 C122,69 147,76 179,91 L194,127 Z"/>
-    <path android:fillColor="#C7CBD8" android:pathData="M282,126 C319,106 341,73 333,35 C310,69 285,76 253,91 L238,127 Z"/>
-    <path android:fillColor="#E8EAF2" android:pathData="M123,145 C94,135 72,119 54,94 C87,98 113,108 139,126 Z"/>
-    <path android:fillColor="#E8EAF2" android:pathData="M309,145 C338,135 360,119 378,94 C345,98 319,108 293,126 Z"/>
-    <path android:fillColor="#F3F4F8" android:pathData="M145,116 C177,91 255,91 287,116 C318,141 326,190 310,238 C297,279 268,321 216,354 C164,321 135,279 122,238 C106,190 114,141 145,116 Z"/>
-    <path android:fillColor="#AEB4C4" android:pathData="M216,117 C244,117 275,127 291,151 C307,174 305,211 291,244 C278,276 253,312 216,337 Z"/>
-    <path android:fillColor="#161225" android:pathData="M143,194 C162,173 190,171 207,190 C188,204 165,210 143,194 Z"/>
-    <path android:fillColor="#161225" android:pathData="M289,194 C270,173 242,171 225,190 C244,204 267,210 289,194 Z"/>
-    <path android:fillColor="#A855F7" android:pathData="M164,190 C177,184 190,185 200,192 C188,198 176,200 164,190 Z"/>
-    <path android:fillColor="#A855F7" android:pathData="M268,190 C255,184 242,185 232,192 C244,198 256,200 268,190 Z"/>
-    <path android:fillColor="#6D28D9" android:pathData="M216,203 C205,235 199,257 190,275 C205,286 227,286 242,275 C233,257 227,235 216,203 Z"/>
-    <path android:fillColor="#222033" android:pathData="M176,294 C190,281 202,278 216,282 C230,278 242,281 256,294 C246,319 232,330 216,331 C200,330 186,319 176,294 Z"/>
-    <path android:fillColor="#A855F7" android:pathData="M185,296 C196,291 206,291 216,296 C226,291 236,291 247,296 C237,307 227,312 216,312 C205,312 195,307 185,296 Z"/>
-</vector>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/goat_browser_emblem"
+    android:gravity="center" />
