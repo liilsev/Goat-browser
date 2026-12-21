@@ -114,7 +114,7 @@ fun SearchEngineRadioOptions(
 ) {
     Column(modifier.settingsSearchTarget(title).selectableGroup()) {
         SettingsSectionTitle(title)
-        SearchEngine.entries.forEachIndexed { index, engine ->
+        SearchEngine.selectableEntries.forEachIndexed { index, engine ->
             if (index > 0) SettingsPreferenceDivider()
             SettingsRadioOption(
                 label = engine.displayName,
