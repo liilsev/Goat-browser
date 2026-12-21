@@ -1,1 +1,4 @@
-<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/goat_logo_mark" android:inset="2dp" />
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/goat_browser_emblem"
+    android:inset="0dp" />
