@@ -1,21 +1,15 @@
 # Goat Browser
 
-Goat Browser is a clean Android browser project built on the open Aerium Chromium core.
+Independent Android browser project. Planned application ID: `com.goat.browser`.
 
-## Engine source
+## Engine foundation
 
-The Chromium build foundation is tracked as a Git submodule at `engine/aerium-core`.
+Aerium Browser Core is vendored in `engine/aerium-core/` from upstream commit `369d675bbd23f268c7596cdd00807b0d4785439b`.
 
-- Upstream: https://github.com/aerium-browser/aerium-browser-core
-- Pinned upstream commit: `369d675bbd23f268c7596cdd00807b0d4785439b`
-- Chromium revision: `160.0.8195.60`
+It provides Chromium patches, Android engine APIs, bridge code, defaults, build scripts and CI workflows. It is an engine foundation, **not a complete Goat Browser app or UI**. Goat's Android application and UI must be built separately.
 
-Clone with submodules:
+The full Chromium source is fetched during the core build from https://chromium.googlesource.com/chromium/src.git, pinned in `engine/aerium-core/chromium.pin`; it is not copied into this repository.
 
-```bash
-git clone --recurse-submodules https://github.com/liilsev/Goat-browser.git
-```
+## Licensing
 
-The build fetches Chromium source separately from `chromium.googlesource.com`; Chromium's full source tree is intentionally not committed into this repository.
-
-Aerium core is GPL-3.0-only. Chromium remains under its own BSD license. Preserve upstream license and notice files. Goat Browser uses its own name, logo, package identity, and UI; Aerium trademarks and proprietary UI are not included.
+Preserve Aerium Core's GPL-3.0-only `LICENSE` and `NOTICE`. Chromium source retains its applicable BSD license. Aerium names, logos, icons and app identifiers are not used as Goat Browser branding. Goat Browser is an independent fork/integration and is not endorsed by Aerium or Google.

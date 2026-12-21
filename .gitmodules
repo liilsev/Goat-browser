@@ -1,3 +1,0 @@
-[submodule "engine/aerium-core"]
-	path = engine/aerium-core
-	url = https://github.com/aerium-browser/aerium-browser-core.git
