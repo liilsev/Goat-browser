@@ -71,7 +71,7 @@ private fun SettingsSearchDefinition.localizedDescription(): String = when (id) 
     "settings_app_icon" -> listOf(
         stringResource(R.string.app_icon_classic),
         stringResource(R.string.app_icon_cookie),
-        stringResource(R.string.app_icon_cotton_candy),
+        stringResource(R.string.app_icon_cotton_goat),
         stringResource(R.string.app_icon_lemon),
         stringResource(R.string.app_icon_donut),
         stringResource(R.string.app_icon_jelly_beans),
