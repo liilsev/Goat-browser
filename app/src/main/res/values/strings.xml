@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">GOAT Browser</string>
+    <string name="app_name">Goat Browser</string>
     <string name="widget_name">GOAT search</string>
     <string name="widget_description">Open GOAT, start a search, or create a tab in a profile</string>
     <string name="widget_search_hint">Search with GOAT</string>
@@ -34,13 +34,13 @@
     <string name="cd_close_release_notes">Close what’s new</string>
 
     <!-- Navigation -->
-    <string name="address_search_google_or_url">Search Google or enter a URL</string>
+    <string name="address_search_google_or_url">Search GOAT or enter a URL</string>
     <string name="address_empty_hint">Search or enter an address</string>
     <string name="search_or_enter_url">Search or enter a URL</string>
     <string name="cd_open_search">Open search</string>
     <string name="cd_close_address_input">Close address input</string>
-    <string name="cd_enable_google_ai_mode">Use Google AI Mode for this search</string>
-    <string name="cd_disable_google_ai_mode">Use regular Google Search for this search</string>
+    <string name="cd_enable_google_ai_mode">Use GOAT AI search</string>
+    <string name="cd_disable_google_ai_mode">Use GOAT Search</string>
     <string name="cd_fill_address_suggestion">Fill address bar with %1$s</string>
     <string name="cd_more_options">More options</string>
     <string name="cd_restore_address_bar">Restore address bar to center</string>
