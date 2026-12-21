@@ -1670,4 +1670,32 @@
     <string name="gecko_extensions_retry_inventory" tools:ignore="MissingTranslation">Reload extension list</string>
     <string name="settings_auto_create_link_stacks_title">Automatically create stacks for links</string>
     <string name="settings_auto_create_link_stacks_summary">When a link opens in a new tab from an ungrouped tab, put both tabs in a new stack. Off by default.</string>
+    <string name="app_icon_cotton_candy" translatable="false">Cotton GOAT</string>
+    <string name="candy_trail_title" translatable="false">GOAT Trail</string>
+    <string name="action_open_candy_trail" translatable="false">Open GOAT Trail</string>
+    <string name="candy_trail_empty" translatable="false">This journey starts after the first page opens.</string>
+    <string name="cd_close_candy_trail" translatable="false">Close GOAT Trail</string>
+    <string name="cd_candy_trail_node" translatable="false">%1$s, %2$s</string>
+    <string name="cd_candy_trail_current_node" translatable="false">Current page, %1$s, %2$s</string>
+    <string name="cd_candy_trail_fork_open" translatable="false">Open fork, %1$s, %2$s. Switch to tab.</string>
+    <string name="cd_candy_trail_fork_closed" translatable="false">Closed fork, %1$s, %2$s. Reopen in a new tab.</string>
+    <string name="cd_candy_trail_node_actions" translatable="false">Actions for %1$s</string>
+    <string name="action_open_candy_player" translatable="false">Open in GOAT Player</string>
+    <string name="action_candy_player_play" translatable="false">Play</string>
+    <string name="action_candy_player_pause" translatable="false">Pause</string>
+    <string name="action_candy_player_seek_backward" translatable="false">Seek backward %1$s seconds</string>
+    <string name="action_candy_player_seek_forward" translatable="false">Seek forward %1$s seconds</string>
+    <string name="action_candy_player_seek" translatable="false">Seek</string>
+    <string name="action_candy_player_show_controls" translatable="false">Show controls</string>
+    <string name="action_candy_player_hide_controls" translatable="false">Hide controls</string>
+    <string name="action_candy_player_captions" translatable="false">Subtitles</string>
+    <string name="page_error_candy_circuit_title" translatable="false">GOAT Circuit</string>
+    <string name="page_error_candy_circuit_instruction" translatable="false">Tap to rotate · Close loops</string>
+    <string name="privacy_gecko_candy_total_label" translatable="false">GOAT blocks</string>
+    <string name="privacy_gecko_candy_scope_note" translatable="false">Only cookie-banner requests blocked by GOAT are counted here. Zero does not mean Firefox extensions blocked nothing.</string>
+    <string name="privacy_gecko_no_candy_requests" translatable="false">GOAT has not recorded any blocked cookie-banner requests for this tab.</string>
+    <string name="privacy_gecko_candy_site_protection" translatable="false">GOAT protection for this site</string>
+    <string name="capsule_open_full_candy" translatable="false">Full GOAT</string>
+    <string name="filter_import_format_candy" translatable="false">GOAT Rules v1</string>
+    <string name="settings_menu_section_candy" translatable="false">GOAT</string>
 </resources>
